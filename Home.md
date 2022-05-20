@@ -1,6 +1,6 @@
 # openwillis
 
-**openwillis** is an open source python package for digital measurement of health.
+openwillis is an open source python package for digital measurement of health.
 
 * [official website](www.bklynhlth.com/openwillis) - read about the package and subscribe to the newsletter
 * [documentation](www.bklynhlth.com/openwillis) - learn how to use the package and the measurements it outputs
