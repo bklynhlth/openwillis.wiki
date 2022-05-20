@@ -1,10 +1,10 @@
 **table of contents**
 
-introduction
-installation
-the basics
+1. introduction
+2. installation
+3. the basics
 
-* list of all releases
+list of all releases
 
 # introduction
 
