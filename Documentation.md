@@ -1,8 +1,8 @@
 **table of contents**
 
-* introduction
-* installation
-* the basics
+introduction
+installation
+the basics
 
 * list of all releases
 
