@@ -1,10 +1,8 @@
 **table of contents**
 
-1. introduction
-2. installation
-3. the basics
-
-list of all releases
+1. [introduction](https://github.com/bklynhlth/openwillis/wiki/Documentation#introduction)
+2. [installation](https://github.com/bklynhlth/openwillis/wiki/Documentation#installation)
+3. [the basics](https://github.com/bklynhlth/openwillis/wiki/Documentation#the-basics)
 
 # introduction
 
