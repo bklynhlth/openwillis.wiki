@@ -1,4 +1,4 @@
-# openwillis
+# openwillis wiki
 
 openwillis is an open source python package for digital measurement of health.
 
