@@ -1,10 +1,10 @@
 **openwillis** is an open source python package for digital measurement of health.
 
 * [official website](www.bklynhlth.com/openwillis) - get introduced to the package and subscribe to its newsletter
-* [getting started](www.bklynhlth.com/openwillis) - view instructions on how to install and use the package
-* [list of functions](www.bklynhlth.com/openwillis) - learn about all the functions and the measurements they output
-* [research guidelines](www.bklynhlth.com/openwillis) - read how to best incorporate and use openwillis in your project
-* [contributor guidelines](www.bklynhlth.com/openwillis) - know how to contribute new methods to the openwillis function library
+* [getting started](https://github.com/bklynhlth/openwillis/wiki/1.-Getting-started) - view instructions on how to install and use the package
+* [list of functions](https://github.com/bklynhlth/openwillis/wiki/2.-List-of-functions) - learn about all the functions and the measurements they output
+* [research guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines) - read how to best incorporate and use openwillis in your project
+* [contributor guidelines](https://github.com/bklynhlth/openwillis/wiki/4-.-Contributor-guidelines) - know how to contribute new methods to the openwillis function library
 
 if you would like to report an issue, please do so using the [issues](https://github.com/bklynhlth/openwillis/issues) tab. we keep a close eye on it.
 
