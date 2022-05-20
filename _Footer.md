@@ -1,1 +1,1 @@
-openwillis was developed by [bklynhlth](www.bklynhlth.com) in brooklyn, ny. you can get in touch with us via help@bklynhlth.com.
+OpenWillis was developed by BklynHlth, a small team of clinicians, scientists, and engineers based in Brooklyn, New York.
