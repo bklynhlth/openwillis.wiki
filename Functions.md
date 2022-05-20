@@ -22,4 +22,16 @@ calculation of facial landmark location and displacement. this function uses med
 |`1     `|        |        |        |        |        |        |        |        |
 |`...   `|        |        |        |        |        |        |        |        |
 
+# facial emotions
+
+# eye movement
+
+# head movement
+
+# voice acoustics
+
+# speech transcription
+
+# speech characteristics
+
 
