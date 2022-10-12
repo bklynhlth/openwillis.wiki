@@ -1,1 +1,1 @@
-openwillis was developed by [bklynhlth](www.bklynhlth.com) in brooklyn, new york. reach us at help@bklynhlth.com.
+OpenWillis was developed by BklynHlth in Brooklyn, NY.
