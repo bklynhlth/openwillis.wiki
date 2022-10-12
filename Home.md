@@ -8,4 +8,4 @@ It is free for non-commercial use ([see license](https://github.com/bklynhlth/op
 * [List of functions](https://github.com/bklynhlth/openwillis/wiki/2.-List-of-functions)
 * [Research guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines)
 
-Please report any issues using the Issues tab or get in touch through openwillis@bklynhlth.com.
+Please report any issues using the [Issues](https://github.com/bklynhlth/openwillis/issues) tab or get in touch through openwillis@bklynhlth.com.
