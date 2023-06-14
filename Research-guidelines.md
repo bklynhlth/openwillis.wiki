@@ -1,6 +1,3 @@
-## Research guidelines
-
-
 ### 1 – Introduction
 
 Although the documentation thus far provides technical instructions on how to install and use OpenWillis, there are scientific considerations to keep in mind when designing and conducting experiments that use OpenWillis. These guidelines walk through best practices that will ensure high quality measurements from data processed using OpenWillis. 
