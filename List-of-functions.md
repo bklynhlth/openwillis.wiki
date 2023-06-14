@@ -1,10 +1,10 @@
-<!-- Copy and paste the converted output. -->
+<!-- Output copied to clipboard! -->
 
 <!-----
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.436 seconds.
+Conversion time: 0.385 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Wed Jun 14 2023 13:42:50 GMT-0700 (PDT)
+* Wed Jun 14 2023 13:47:48 GMT-0700 (PDT)
 * Source doc: 3. List of functions
 ----->
 
@@ -27,6 +27,9 @@ This page lists all functions included in OpenWilis by release and links to docu
 Under each function’s documentation, the user can learn how to implement the function, read a description of the methods, learn about input and output parameters, identify primary outcome variables, and learn anything else there is to know about the function.
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
+
+
+---
 
 
 #### OpenWillis v1.2
@@ -44,6 +47,9 @@ We’re continually adding functions; [get in touch](openwillis@brooklyn.health)
 The * denotes a new or updated function, as described in the [release notes](https://github.com/bklynhlth/openwillis/wiki/1.-Release-notes).
 
 
+---
+
+
 #### OpenWillis v1.0
 
 
@@ -54,3 +60,6 @@ The * denotes a new or updated function, as described in the [release notes](htt
 * Speech transcription v1.0
 * Speech characteristics v1.0
 * Speaker separation v1.0
+
+
+---
