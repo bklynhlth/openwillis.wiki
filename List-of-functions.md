@@ -1,33 +1,12 @@
-<!-- Output copied to clipboard! -->
-
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 0.385 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Wed Jun 14 2023 13:47:48 GMT-0700 (PDT)
-* Source doc: 3. List of functions
------>
-
-
-This page lists all functions included in OpenWilis by release and links to documentation for each.
+This page lists all functions included in OpenWillis by release and links to documentation for each.
 
 Under each function’s documentation, the user can learn how to implement the function, read a description of the methods, learn about input and output parameters, identify primary outcome variables, and learn anything else there is to know about the function.
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
 
+<ins>In development: v1.3.x</ins>
+
+* [Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)
 
 ---
 
