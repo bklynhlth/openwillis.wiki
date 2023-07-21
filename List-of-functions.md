@@ -7,6 +7,7 @@ We’re continually adding functions; [get in touch](mailto:openwillis@brooklyn.
 <ins>In development: v1.3.x</ins>
 
 * [Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)
+* [Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)
 
 ---
 
