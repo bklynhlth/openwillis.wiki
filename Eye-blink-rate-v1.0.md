@@ -21,10 +21,6 @@
 </table>
 
 
-<p style="text-align: right">
-cmd+option+shift+h to view version history</p>
-
-
 
 ---
 
@@ -55,15 +51,15 @@ $$ \text{EAR} = \frac{\left| p2 - p6 \right| + \left| p3 - p5 \right|}{2 \left| 
 
 This function takes an array of eye landmarks and returns the EAR based on the spatial distance of these points. The EAR is normalized using z-score to accommodate varying distances from the camera lens. Then, it is stored in the `ear` variable.
 
-An eye blink is detected when the calculated EAR signal falls in a local minima, identified using the `scipy.signal.find_peaks` function (parameters: _prominence_=2, _width_=0.01). Whenever an eye blink is detected, the starting and ending index of the width of the minima is extracted. This information for each blink is stored in the <code>blinks<strong> </strong></code>dataframe. A total blink count is also maintained throughout the video.
+An eye blink is detected when the calculated EAR signal falls in a local minima, identified using the `scipy.signal.find_peaks` function (parameters: _prominence_=2, _width_=0.01). Whenever an eye blink is detected, the starting and ending index of the width of the minima is extracted. This information for each blink is stored in the <code>blinks</code> dataframe. A total blink count is also maintained throughout the video.
 
 Finally, the function returns three outputs:
 
 
 
-* <code>ear<strong> </strong></code>is a vector of the EAR calculated for each frame in the video.
-* <code>blinks<strong> </strong></code>is a data frame containing information about each detected blink, including the frame number and the length of each blink (in seconds).
-* <code>summary<strong> </strong></code>is a 2-element data frame containing the total number of blinks and the blink rate in blinks per minute.
+* <code>ear</code> is a vector of the EAR calculated for each frame in the video.
+* <code>blinks</code> is a data frame containing information about each detected blink, including the frame number and the length of each blink (in seconds).
+* <code>summary</code> is a 2-element data frame containing the total number of blinks and the blink rate in blinks per minute.
 
 
 ---
@@ -176,9 +172,9 @@ What the data frame looks like:
    </td>
    <td><code>blink_ending_frame</code>
    </td>
-   <td><code>blink_peak_time	</code>
+   <td><code>blink_peak_time</code>
    </td>
-   <td><code>blink_starting_time	</code>
+   <td><code>blink_starting_time</code>
    </td>
    <td><code>blink_ending_time</code>
    </td>
