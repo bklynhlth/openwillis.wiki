@@ -8,6 +8,7 @@ We’re continually adding functions; [get in touch](mailto:openwillis@brooklyn.
 
 * [Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)
 * [Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)
+* [Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
 
 ---
 
