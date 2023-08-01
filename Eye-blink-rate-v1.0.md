@@ -1,3 +1,4 @@
+
 <table>
   <tr>
    <td>Date completed
@@ -34,7 +35,7 @@ cmd+option+shift+h to view version history</p>
 ```
 import openwillis as ow
 
-ear, blinks, summary = eye_blink_rate(video_directory = 'video.mov')
+ear, blinks, summary = eye_blink_rate(video = 'video.mov')
 ```
 
 
@@ -50,10 +51,7 @@ In each video frame, [MediaPipe's](https://google.github.io/mediapipe/) FaceMesh
 EAR, a numerical value representing the eye's openness level, is calculated for both the left and right eyes using the following formula.
 
 
-
 $$ \text{EAR} = \frac{\left| p2 - p6 \right| + \left| p3 - p5 \right|}{2 \left| p1 - p4 \right|} $$
-
- 
 
 This function takes an array of eye landmarks and returns the EAR based on the spatial distance of these points. The EAR is normalized using z-score to accommodate varying distances from the camera lens. Then, it is stored in the `ear` variable.
 
@@ -241,7 +239,7 @@ What the data frame looks like:
 
 <table>
   <tr>
-   <td>
+   <td><code>measures</code>
    </td>
    <td><code>value</code>
    </td>
@@ -259,6 +257,7 @@ What the data frame looks like:
    </td>
   </tr>
 </table>
+
 
 
 ## 5 – Dependencies
