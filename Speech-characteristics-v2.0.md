@@ -60,16 +60,16 @@ The function’s first output is a `words` dataframe, which contains characteris
 
 * Pause time before the word in seconds (`pre_word_pause`)  \
  \
-Individual word timestamps in the input JSON are used to calculate pause lengths before each word. To avoid measurement of potential long silences prior to the start of speech in an audio file, the `pre_word_pause` for the _first_ word in every file is set to `NaN`. To distinguish `pre_word_pause` from `pre_phrase_pause` and `pre_turn_pause` as defined later in this document, `pre_word_pause` for the first word in each phrase and turn is also set to `NaN`. \
+Individual word timestamps in the input JSON are used to calculate pause lengths before each word. To avoid measurement of potential long silences prior to the start of speech in an audio file, the `pre_word_pause` for the _first_ word in every file is set to `NaN`. To distinguish `pre_word_pause` from `pre_phrase_pause` and `pre_turn_pause` as defined later in this document, `pre_word_pause` for the first word in each phrase and turn is also set to `NaN`.
 
-* Number of syllables, identified using [NLTK](https://github.com/nltk/nltk)’s SyllableTokenizer (`num_syllables`) \
+* Number of syllables, identified using [NLTK](https://github.com/nltk/nltk)’s SyllableTokenizer (`num_syllables`)
 
 * Part of speech associated with the word, identified using [NLTK](https://github.com/nltk/nltk), as specified in the `part_of_speech` column:
     * `noun `
     * `verb`
     * `adjective`
-    * `pronoun \
-`
+    * `pronoun`
+
 * Emotional valence associate with each word is calculated using the [vaderSentiment](https://github.com/cjhutto/vaderSentiment) library:
     * Degree of positive valence ranging from 0-1 (`sentiment_pos`)
     * Degree of negative valence ranging from 0-1 (`sentiment_neg`)
@@ -79,13 +79,13 @@ Individual word timestamps in the input JSON are used to calculate pause lengths
 
 #### 2.2 – Per-phrase measures
 
-In case the input JSON file also identifies phrases (which is indeed the case if the user employed the `speech_transcription_cloud` function and used Amazon Transcribe to conduct the transcription), then the function will populate output phrase-level characteristics in a** `phrases`** dataframe. This includes:
+In case the input JSON file also identifies phrases (which is indeed the case if the user employed the `speech_transcription_cloud` function and used Amazon Transcribe to conduct the transcription), then the function will populate output phrase-level characteristics in a `phrases` dataframe. This includes:
 
 
 
 * Pause time before the phrase in seconds (`pre_phrase_pause`) \
  \
-The `pre_phrase_pause` for phrases at the beginning of a file and at the beginning of a turn is specified to NaN to remove the effect of long silences at the beginning of audio files and distinguish this variable from `pre_turn_pause` respectively. \
+The `pre_phrase_pause` for phrases at the beginning of a file and at the beginning of a turn is specified to NaN to remove the effect of long silences at the beginning of audio files and distinguish this variable from `pre_turn_pause` respectively.
 
 * Total length of the phrase in minutes (`phrase_length_minutes`)
 * Total number of words in the phrase (`phrase_length_words`)
@@ -120,7 +120,7 @@ When there are multiple speakers marked in the JSON, a turn consists of everythi
 
 * Pause time before the turn in seconds (`pre_turn_pause`) \
  \
-This is set to NaN for turns at the beginning of the audio file to remove the effect of potential long silences at the beginning of an audio file. \
+This is set to NaN for turns at the beginning of the audio file to remove the effect of potential long silences at the beginning of an audio file.
 
 * Total length of the turn in minutes (`turn_length_minutes`)
 * Total number of words in the turn (`turn_length_words`)
@@ -141,10 +141,10 @@ This is set to NaN for turns at the beginning of the audio file to remove the ef
     * Degree of neutral valence ranging from 0-1 (`sentiment_neu`)
     * Degree of overall valence ranging from 0-1 (`sentiment_overall`)
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (`mattr`)
-* Flag for negative pre-turn pause, i.e. interrupt (`interrupt_flag`) \
+* Flag for negative pre-turn pause, i.e. interrupt (`interrupt_flag`)
 
 
-	Set to `True `if pre-turn pause is negative otherwise it is set to `False`.
+	Set to `True` if pre-turn pause is negative otherwise it is set to `False`.
 
 
 #### 2.4 – Summary
@@ -186,7 +186,7 @@ In case the source JSON contains more than one speaker, we assume each speaker w
 * Number of one-word turns (`num_one_word_turns`)
 * Number of interrupts, i.e. negative pre-turn pauses (`num_interrupts`) \
  \
-The sum of interrupt flags from the `turns `summary.
+The sum of interrupt flags from the `turns` summary.
 
 
 ---
@@ -208,7 +208,7 @@ The sum of interrupt flags from the `turns `summary.
   <tr>
    <td>Description
    </td>
-   <td><code>output from speech transcription function</code>
+   <td>output from speech transcription function
    </td>
   </tr>
 </table>
@@ -222,13 +222,13 @@ The sum of interrupt flags from the `turns `summary.
   <tr>
    <td>Type
    </td>
-   <td><code>str, optional, default = en-us</code>
+   <td><code>str</code>, optional, default = 'en-us'
    </td>
   </tr>
   <tr>
    <td>Description
    </td>
-   <td><code>the language for which speech characteristics will be calculated. if the language is english, all shown variables will be calculated. if the language is not english, only language-independent variables will be calculated (e.g., pause characteristics).</code>
+   <td>the language for which speech characteristics will be calculated. if the language is english, all shown variables will be calculated. if the language is not english, only language-independent variables will be calculated (e.g., pause characteristics).
    </td>
   </tr>
 </table>
@@ -242,13 +242,13 @@ The sum of interrupt flags from the `turns `summary.
   <tr>
    <td>Type
    </td>
-   <td><code>str, optional, default = None</code>
+   <td><code>str</code>, optional, default = None
    </td>
   </tr>
   <tr>
    <td>Description
    </td>
-   <td><code>the speaker label from the JSON file for which the speech characteristics are calculated; only applicable for AWS transcripts. in case only speaker separation was done with no identification, this will be either 'speaker0' or 'speaker1'.in case speaker identification was also done by specification of a clinical scale, the labels will be 'clinician' or 'participant'. Only applicable if more than 1 speaker.</code>
+   <td>the speaker label from the JSON file for which the speech characteristics are calculated; only applicable for AWS transcripts. in case only speaker separation was done with no identification, this will be either 'speaker0' or 'speaker1'.in case speaker identification was also done by specification of a clinical scale, the labels will be 'clinician' or 'participant'. Only applicable if more than 1 speaker.
    </td>
   </tr>
 </table>
@@ -274,7 +274,7 @@ The sum of interrupt flags from the `turns `summary.
   <tr>
    <td>Description
    </td>
-   <td><code>summary of speech characteristics from inputted json file (word-level)</code>
+   <td>summary of speech characteristics from inputted json file (word-level)
    </td>
   </tr>
 </table>
@@ -343,7 +343,7 @@ What a transpose of the data frame looks like:
   <tr>
    <td>Description
    </td>
-   <td><code>summary of speech characteristics from inputted json file (phrase-level)</code>
+   <td>summary of speech characteristics from inputted json file (phrase-level)
    </td>
   </tr>
 </table>
@@ -478,9 +478,9 @@ What a transpose of the data frame looks like:
   <tr>
    <td>Description
    </td>
-   <td><code>summary of speech characteristics from inputted json file (turn-level)</code>
+   <td>summary of speech characteristics from inputted json file (turn-level)
 <p>
-<code>None if only 1 speaker.</code>
+<code>None</code> if only 1 speaker.
    </td>
   </tr>
 </table>
@@ -621,7 +621,7 @@ What a transpose of the data frame looks like:
   <tr>
    <td>Description
    </td>
-   <td><code>summary of speech characteristics from inputted json file (file-level)</code>
+   <td>summary of speech characteristics from inputted json file (file-level)
    </td>
   </tr>
 </table>
