@@ -195,7 +195,7 @@ The sum of interrupt flags from the `turns` summary.
 ## 3 – Inputs
 
 
-### 3.1 – json_conf
+### 3.1 – `json_conf`
 
 
 <table>
@@ -215,7 +215,7 @@ The sum of interrupt flags from the `turns` summary.
 
 
 
-### 3.2 – language
+### 3.2 – `language`
 
 
 <table>
@@ -235,7 +235,7 @@ The sum of interrupt flags from the `turns` summary.
 
 
 
-### 3.3 – speaker_label
+### 3.3 – `speaker_label`
 
 
 <table>
@@ -261,7 +261,7 @@ The sum of interrupt flags from the `turns` summary.
 ## 4 – Outputs
 
 
-### 4.1 – words
+### 4.1 – `words`
 
 
 <table>
@@ -330,7 +330,7 @@ What a transpose of the data frame looks like:
 
 
 
-### 4.2 – phrases
+### 4.2 – `phrases`
 
 
 <table>
@@ -465,7 +465,7 @@ What a transpose of the data frame looks like:
 
 
 
-### 4.3 – turns
+### 4.3 – `turns`
 
 
 <table>
@@ -608,7 +608,7 @@ What a transpose of the data frame looks like:
 
 
 
-### 4.4 – summary
+### 4.4 – `summary`
 
 
 <table>
