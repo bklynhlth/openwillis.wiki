@@ -1,3 +1,45 @@
+### OpenWillis v1.3
+
+**Release date**: August 17th, 2023
+
+Version 1.3 now supports multi-speaker speech analysis and video-based eye blink detection.
+
+If you have feedback or questions, please [reach out](mailto:openwillis@brooklyn.health)
+
+
+#### Contributors
+
+
+
+* [vjbytes102](https://github.com/vjbytes102)
+* [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
+* [anzarabbas](https://github.com/anzarabbas)
+
+
+#### General updates
+
+
+
+* Updated versions for dependencies for improved optimization:
+    * Tensorflow: 2.9.0 to 2.11.1
+    * Protobuf: 3.20.0 to 3.20.2
+
+**[Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)**
+
+Version 2.0 of the speech characteristics function processes multi-speaker JSONs, allowing user-selected speaker analysis. Outputs are now segmented by word, phrase, turn, and overall file. Refer to [speech transcription cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speech-transcription-cloud-v1.0) on how to acquire labeled transcripts.
+
+**[Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)**
+
+The new eye blink rate function allows for precise quantification of both basic blink rates and blink characteristics from videos of an individual.
+
+**[Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)**
+
+For improved scalability, we’ve isolated speaker separation based on pre-labeled multi-speaker JSONs into its own function. The existing speaker separation v1.1 function will be meant to work on JSONs without speaker labels.
+
+
+---
+
+
 ### OpenWillis v1.2
 
 **Release date**: June 14th, 2023
