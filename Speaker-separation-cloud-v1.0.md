@@ -1,6 +1,3 @@
-**This method is currently in development; it is available in OpenWillis v1.3.x**
-
-
 <table>
   <tr>
    <td>Date completed
