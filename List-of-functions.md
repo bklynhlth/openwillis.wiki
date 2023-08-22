@@ -4,7 +4,7 @@ Under each function’s documentation, the user can learn how to implement the f
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
 
-##### OpenWillis v1.4.x (under development)
+#### OpenWillis v1.4.x (under development)
 
 * [Facial expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
 * [Vocal acoustics v2.0](https://github.com/bklynhlth/openwillis/wiki/Vocal-acoustics-v2.0)
