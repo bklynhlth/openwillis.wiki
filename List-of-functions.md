@@ -4,6 +4,7 @@ Under each function’s documentation, the user can learn how to implement the f
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
 
+#### Under development - v1.4.x
 
 ---
 
