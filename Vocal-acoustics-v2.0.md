@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>Aug 1, 2023
+   <td>Sep 19, 2023
    </td>
   </tr>
   <tr>
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-framewise, pauses, summary = ow.vocal_acoustics(audio_path = 'audio.wav', advanced = False)
+framewise, pauses, summary = ow.vocal_acoustics(audio_path = 'audio.wav')
 ```
 
 
@@ -118,14 +118,6 @@ Number of pauses per minute (pause_rate)
     * amplitude tremor cyclicality intensity product (ATrCIP)
     * amplitude tremor product sum (ATrPS)
     * amplitude contour harmonicity-to-noise ratio (ACoHNR).
-* Glotta features are also calculated and saved in the **summary **output when the `advanced `parameter is true (they take a long time to compute). These include:
-    * Average of [Harmonic Richness Factor (HRF),](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and) ratio of the sum of the harmonics amplitude and the amplitude of the fundamental frequency
-    * Variability of [Harmonic Richness Factor (HRF)](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and)
-    * Average [Normalized Amplitude Quotient (NAQ)](https://pubmed.ncbi.nlm.nih.gov/12186049/#:~:text=Normalized%20amplitude%20quotient%20(NAQ)%20is,waveforms%20estimated%20by%20inverse%20filtering.) for consecutive glottal cycles-> ratio of the amplitude quotient and the duration of the glottal cycle
-    * Variability of [Normalized Amplitude Quotient (NAQ)](https://pubmed.ncbi.nlm.nih.gov/12186049/#:~:text=Normalized%20amplitude%20quotient%20(NAQ)%20is,waveforms%20estimated%20by%20inverse%20filtering.) for consecutive glottal cycles-> ratio of the amplitude quotient and the duration of the glottal cycle
-    * Average [opening quotient (OQ)](http://www.glottopedia.org/index.php/Open_quotient) for consecutive glottal cycles-> rate of opening phase duration / duration of glottal cycle
-    * Variability of [opening quotient (OQ)](http://www.glottopedia.org/index.php/Open_quotient) for consecutive glottal cycles-> rate of opening phase duration /duration of glottal cycle
-
 
 ---
 
@@ -555,42 +547,6 @@ The data frame is the transpose of the table below:
    </td>
   </tr>
   <tr>
-   <td>mean_hrf
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>std_hrf
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>mean_naq
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>std_naq
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>mean_qoq
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>std_qoq
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
    <td>fcom
    </td>
    <td>
@@ -814,14 +770,6 @@ Below are dependencies specific to calculation of this measure.
    <td>MIT License
    </td>
    <td>Open source and accurate methods for analysis of audio files; using it to parse speech versus silence in audio files
-   </td>
-  </tr>
-  <tr>
-   <td><a href="https://github.com/jcvasquezc/DisVoice/tree/master">DisVoice</a>
-   </td>
-   <td>MIT License
-   </td>
-   <td>Only using the glottal module for calculation of advanced glottal features (HRF, NAQ, QOQ), which is a python implementation of the widely used MatLab <a href="https://covarep.github.io/covarep/">COVAREP</a> project.
    </td>
   </tr>
   <tr>
