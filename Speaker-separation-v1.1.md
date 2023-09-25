@@ -146,7 +146,6 @@ The `to_audio` function exports audio signals from a dictionary to individual WA
 </table>
 
 
-
 #### 3.2 – `hf_token`
 
 
@@ -160,11 +159,10 @@ The `to_audio` function exports audio signals from a dictionary to individual WA
   <tr>
    <td>Description
    </td>
-   <td>hugging face token necessary to use the underlying model(s). To acquire a token, create an account on hugging face, then accept the user conditions for the models found under <a href="https://huggingface.co/pyannote/segmentation">https://huggingface.co/pyannote/segmentation</a> and <a href="https://huggingface.co/pyannote/embedding">https://huggingface.co/pyannote/embedding</a>. The token to be inserted as a parameter in this function can be found in your account settings under access tokens (create a new one if you don’t already have one). 
+   <td>hugging face token necessary to use the underlying model(s). To acquire a token, create an account on hugging face, then accept the user conditions for the models found under <a href="https://huggingface.co/pyannote/segmentation">https://huggingface.co/pyannote/segmentation</a>, <a href="https://huggingface.co/pyannote/embedding">https://huggingface.co/pyannote/embedding</a>, and <a href="https://huggingface.co/pyannote/speaker-diarization">https://huggingface.co/pyannote/speaker-diarization</a>. The token to be inserted as a parameter in this function can be found in your account settings under access tokens (create a new one if you don’t already have one). 
    </td>
   </tr>
 </table>
-
 
 
 #### 3.3 – `json_response`
