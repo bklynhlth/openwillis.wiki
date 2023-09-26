@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.969 seconds.
+Conversion time: 1.479 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Tue Aug 22 2023 06:14:17 GMT-0700 (PDT)
+* Tue Sep 26 2023 08:47:32 GMT-0700 (PDT)
 * Source doc: Facial expressivity v2.0 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>Under development
+   <td>September 26, 2023
    </td>
   </tr>
   <tr>
@@ -68,26 +68,35 @@ framewise_loc, framewise_disp, summary = ow.facial_expressivity(filepath = 'vide
 
 Using framewise displacement in facial landmark coordinates to quantify facial expressivity
 
-Methods without a **baseline** input: 
+
+#### Methods without a `baseline` input: 
 
 
 
-1. For every frame of the video, coordinates of 468 unique facial landmarks are calculated using the facemesh model within [mediapipe](https://google.github.io/mediapipe/). The framewise _x_, _y_, and _z_ coordinates for all landmarks (i.e., their locations), whose values range from 0 to 1, are saved in the **framewise_loc** output. 
-2. For each facial landmark, the framewise euclidean distance is calculated. This is also done across all facial landmarks for an overall framewise displacement value. These values range from 0 to 1, with values for the first frame always being 0. The data is saved in the **framewise_disp** output.
-3. Summary statistics for **framewise_disp** are saved in the **summary** output. This includes the mean displacement over the course of the video in all facial landmarks i.e. overall facial expressivity, which is the primary outcome measure of this function.
+1. For every frame of the video, coordinates of 468 unique facial landmarks are calculated using the facemesh model within [mediapipe](https://google.github.io/mediapipe/). The framewise _x_, _y_, and _z_ coordinates for all landmarks (i.e., their locations), whose values range from 0 to 1, are saved in the `framewise_loc` output. 
+2. For each facial landmark, the framewise euclidean distance is calculated. These values range from 0 to 1, with values for the first frame always being 0. The data is saved in the `framewise_disp` output. 
+3. For specific groups of facial landmarks, the average euclidean distance for all landmarks within that group is calculated. These composite values also range from 0 to 1, with values for the first frame always being 0, and are saved in the** `framewise_disp`** output. The groups are:
+    * Overall facial expressivity, saved as: `overall`
+    * Upper facial expressivity, saved as: `upper_face`
+    * Lower facial expressivity, saved as: `lower_face`
+    * Lip expressivity, saved as: `lips`
+    * Eyebrow expressivity, saved as: `eyebrows`
+    * Mouth openness, saved as: `mouth_openness`
+4. Summary statistics for `framewise_disp` are saved in the `summary` output. This includes the mean displacement over the course of the video in all composite variables i.e. the list above.
 
-Methods with a **baseline** input:
 
-For more information on using a baseline input, see the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines) on the [Github Wiki](https://github.com/bklynhlth/openwillis/wiki).
+#### Methods with a `baseline` input:
+
+For more information on using a `baseline` input, see the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines) on the [Github Wiki](https://github.com/bklynhlth/openwillis/wiki).
 
 
 
-1. All three steps above are performed on the baseline video to acquire the mean displacement over the video for each facial landmark and all facial landmarks cumulatively (these are not outputted).
-2. Using the main video, **framewise_loc** is calculated as described above. 
-3. For **framewise_disp **on the main video, framewise displacement for each facial landmark is normalized against the overall value of its displacement in the baseline video. The normalized values range from -1 to 1, with negative values signifying displacement lower than baseline and positive values signifying displacement greater than baseline. The method used for normalization is further explained in the appendix of this document.
-4. Summary statistics are saved in the **summary** output in the same manner as described above.
+1. All steps above are performed on the baseline video to acquire the mean displacement over the video for each facial landmark and all facial landmarks cumulatively (these are not outputted).
+2. Using the main video, `framewise_loc` is calculated as described above. 
+3. For <code>framewise_disp<strong> </strong></code>on the main video, framewise displacement for each facial landmark is normalized against the overall value of its displacement in the baseline video. The normalized values range from -1 to 1, with negative values signifying displacement lower than baseline and positive values signifying displacement greater than baseline. The method used for normalization is further explained in the appendix of this document.
+4. Summary statistics are saved in the <code>summary</code> output in the same manner as described above.
 
-Additional measures calculated in **framewise_disp **include:
+Additional measures calculated in <code>framewise_disp<strong> </strong></code>include:
 
 
 
@@ -96,9 +105,7 @@ Additional measures calculated in **framewise_disp **include:
 3. Framewise displacement of the eyebrows.
 4. Mouth openness metric calculated as the ratio of the mouth height divided by the minimum of the lower lip height and the upper lip height.
 
-These additional measures are also summarized in the **summary **output.
-
-The primary outcome measure of this function is the overall displacement across all facial landmarks over the course of the video, which is referred to as **overall facial expressivity** and is saved in **summary**.
+These additional measures are also summarized in the <code>summary<strong> </strong></code>output.
 
 **Note:** The user can combine the mean displacement of any combination of facial landmarks they wish and derive their own custom measure of overall facial expressivity (e.g. focusing on other specific areas of the face). See mediapipe documentation to figure out which landmarks refer to which parts of the face.
 
@@ -109,7 +116,7 @@ The primary outcome measure of this function is the overall displacement across 
 ### 3 – Inputs
 
 
-#### 3.1 – filepath
+#### 3.1 – `filepath`
 
  
 
@@ -131,7 +138,7 @@ The primary outcome measure of this function is the overall displacement across 
 
 
 
-#### 3.2 – baseline_filepath
+#### 3.2 – `baseline_filepath`
 
 
 <table>
@@ -157,7 +164,7 @@ The primary outcome measure of this function is the overall displacement across 
 ### 4 – Outputs 
 
 
-#### 4.1 – framewise_loc
+#### 4.1 – `framewise_loc`
 
 
 <table>
@@ -256,7 +263,7 @@ What the data frame looks like:
 
 
 
-#### 4.2 – framewise_disp
+#### 4.2 – `framewise_disp`
 
 
 <table>
@@ -269,7 +276,7 @@ What the data frame looks like:
   <tr>
    <td>Description
    </td>
-   <td>framewise euclidean distance for each facial landmark. columns refer to individual landmarks, with the last column referring to the mean displacement across all landmarks. range for these values is -1 to 1 in case of baselining and 0-1 otherwise. rows refer to frames in the video.
+   <td>framewise euclidean distance for each facial landmark. columns refer to individual landmarks, with the last few columns representing mean displacement across landmark composites for the entire face, the upper face, the lower face, lips, eyebrows, and a framewise measure of mouth openness. range for these values is -1 to 1 in case of baselining and 0-1 otherwise. rows refer to frames in the video.
    </td>
   </tr>
 </table>
@@ -371,7 +378,7 @@ What the data frame looks like:
 
 
 
-#### 4.3 – summary
+#### 4.3 – `summary`
 
 
 <table>
@@ -384,7 +391,7 @@ What the data frame looks like:
   <tr>
    <td>Description
    </td>
-   <td>summary statistics calculated from the framewise_disp output. contains primary outcome measure i.e. overall facial expressivity, measured as the mean displacement across all facial landmarks.
+   <td>summary statistics calculated from the framewise_disp output, namely the mean and standard deviation value of overall, upper face, lower face, lips, and eyebrow expressivity as well as mouth openness.
    </td>
   </tr>
 </table>
@@ -395,51 +402,37 @@ What the dataframe output looks like:
 
 <table>
   <tr>
-   <td>stats
+   <td>overall_mean
    </td>
-   <td>lmk001
+   <td>lower_face_mean
    </td>
-   <td>lmk002
+   <td>upper_face_mean
    </td>
-   <td>…
+   <td>lips_mean
    </td>
-   <td>overall
+   <td>eyebrows_mean
    </td>
-   <td>lower_face
+   <td>mouth_openness_mean
    </td>
-   <td>upper_face
+   <td>overall_std
    </td>
-   <td>lips
+   <td>lower_face_std
    </td>
-   <td>eyebrows
+   <td>upper_face_std
    </td>
-   <td>mouth_openness
+   <td>lips_std
    </td>
-  </tr>
-  <tr>
-   <td>mean
+   <td>eyebrows_std
    </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-   <td>
+   <td>mouth_openness_std
    </td>
   </tr>
   <tr>
-   <td>stdev
+   <td>
+   </td>
+   <td>
+   </td>
+   <td>
    </td>
    <td>
    </td>
@@ -462,8 +455,6 @@ What the dataframe output looks like:
   </tr>
 </table>
 
-
-The overall mean variable in this table can be considered the primary outcome measure of this function.
 
 
 ---
