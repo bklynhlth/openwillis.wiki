@@ -4,10 +4,33 @@ Under each function’s documentation, the user can learn how to implement the f
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
 
-#### OpenWillis v1.4.x (under development)
+<span style="text-decoration:underline;">In development: OpenWillis v1.5.x</span>
 
-* [Facial expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
-* [Vocal acoustics v2.0](https://github.com/bklynhlth/openwillis/wiki/Vocal-acoustics-v2.0)
+
+
+* Speech characteristics v2.1
+* Vocal acoustics v1.1
+
+
+---
+
+
+#### OpenWillis v1.4
+
+
+
+* [Facial expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0) *
+* [Emotional expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Emotional-expressivity-v2.0) *
+* [Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
+* [Speech transcription v1.1](https://github.com/bklynhlth/openwillis/wiki/Speech-transcription-v1.1)
+* [Speech transcription cloud v1.1](https://github.com/bklynhlth/openwillis/wiki/Speech-transcription-cloud-v1.1) *
+* [Speaker separation v1.2](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-v1.2) *
+* [Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)
+* [Vocal acoustics v1.0](https://github.com/bklynhlth/openwillis/wiki/Vocal-acoustics-v1.0)
+* [Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)
+
+The * denotes a new or updated function, as described in the release notes.
+
 
 ---
 
