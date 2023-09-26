@@ -1,3 +1,49 @@
+### OpenWillis v1.4
+
+**Release date**: September 26th, 2023
+
+Version 1.4 includes support for analysis of MADRS clinical interview recordings and addresses known bugs associated with certain functions in the previous release.
+
+If you have feedback or questions, please [reach out](mailto:openwillis@brooklyn.health).
+
+
+#### Contributors
+
+
+
+* [vjbytes102](https://github.com/vjbytes102)
+* [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
+* [anzarabbas](https://github.com/anzarabbas)
+
+
+#### General updates
+
+
+
+* Updated `requirements.txt` to address issue with the [eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0) function
+* The `summary` output in all functions is now one row to maintain consistency across functions; the facial expressivity and emotional expressivity functions were updated to achieve this.
+
+
+#### Facial expressivity v2.0
+
+The facial expressivity function now allows for more nuance when analyzing facial expressivity in specific areas of the face. Previously, the function would output expressivity either in one of several hundred landmarks or in the face as a whole. The new version now has variables for overall expressivity in the lower face, upper face, lips, and eyebrows. It also has a mouth open vs. closed indicator.
+
+We hope that these updates make the function more useful to researchers studying behaviors such as flattened affect in schizophrenia or facial tremors in motor disorders such as Parkinson’s Disease.
+
+
+#### Speech transcription cloud v1.1
+
+The speech transcription cloud function was previously able to identify each speaker as a clinician or a participant in addition to simply labeling them as `speaker0` or `speaker1`. This was only supported if the audio file contained a recording of a PANSS interview. The function has now been updated to support MADRS interviews that follow the Structured Interview Guide for the MADRS (SIGMA).
+
+
+#### Speaker separation v1.1
+
+For researchers using the local workflow for speech transcription and speaker separation rather than the cloud-based functions, we have also updated the speaker separation function to support speaker identification for MADRS recordings.
+
+
+---
+
+
 ### OpenWillis v1.3
 
 **Release date**: August 17th, 2023
@@ -24,15 +70,18 @@ If you have feedback or questions, please [reach out](mailto:openwillis@brooklyn
     * Tensorflow: 2.9.0 to 2.11.1
     * Protobuf: 3.20.0 to 3.20.2
 
-**[Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)**
+
+#### [Speech characteristics v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.0)
 
 Version 2.0 of the speech characteristics function processes multi-speaker JSONs, allowing user-selected speaker analysis. Outputs are now segmented by word, phrase, turn, and overall file. Refer to [speech transcription cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speech-transcription-cloud-v1.0) on how to acquire labeled transcripts.
 
-**[Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)**
+
+#### [Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
 
 The new eye blink rate function allows for precise quantification of both basic blink rates and blink characteristics from videos of an individual.
 
-**[Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)**
+
+#### [Speaker separation cloud v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-cloud-v1.0)
 
 For improved scalability, we’ve isolated speaker separation based on pre-labeled multi-speaker JSONs into its own function. The existing speaker separation v1.1 function will be meant to work on JSONs without speaker labels.
 
