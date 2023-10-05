@@ -1,15 +1,47 @@
+<!-- Output copied to clipboard! -->
+
+<!-----
+
+Yay, no errors, warnings, or alerts!
+
+Conversion time: 1.006 seconds.
+
+
+Using this Markdown file:
+
+1. Paste this output into your source file.
+2. See the notes and action items below regarding this conversion run.
+3. Check the rendered output (headings, lists, code blocks, tables) for proper
+   formatting and use a linkchecker before you publish this page.
+
+Conversion notes:
+
+* Docs to Markdown version 1.0β34
+* Thu Oct 05 2023 09:25:49 GMT-0700 (PDT)
+* Source doc: 1 – List of functions
+----->
+
+
 This page lists all functions included in OpenWillis by release and links to documentation for each.
 
 Under each function’s documentation, the user can learn how to implement the function, read a description of the methods, learn about input and output parameters, identify primary outcome variables, and learn anything else there is to know about the function.
 
 We’re continually adding functions; [get in touch](openwillis@brooklyn.health) if you have suggestions.
 
-<span style="text-decoration:underline;">In development: OpenWillis v1.5.x</span>
+
+---
+
+#### OpenWillis v1.5
 
 
 
-* Speech characteristics v2.1
-* Vocal acoustics v1.1
+* [Facial expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
+* [Emotional expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Emotional-expressivity-v2.0)
+* [Eye blink rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
+* [Speech transcription v2.0](https://github.com/bklynhlth/openwillis/wiki/Speech-transcription-v2.0)
+* [Speaker separation v2.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-separation-v2.0)
+* [Vocal acoustics v1.0](https://github.com/bklynhlth/openwillis/wiki/Vocal-acoustics-v1.0)
+* [Speech characteristics v2.1](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v2.1)
 
 
 ---
