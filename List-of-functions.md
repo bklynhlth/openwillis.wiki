@@ -1,27 +1,3 @@
-<!-- Output copied to clipboard! -->
-
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 1.006 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Thu Oct 05 2023 09:25:49 GMT-0700 (PDT)
-* Source doc: 1 – List of functions
------>
-
-
 This page lists all functions included in OpenWillis by release and links to documentation for each.
 
 Under each function’s documentation, the user can learn how to implement the function, read a description of the methods, learn about input and output parameters, identify primary outcome variables, and learn anything else there is to know about the function.
