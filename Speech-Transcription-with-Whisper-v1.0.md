@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.857 seconds.
+Conversion time: 2.318 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Fri Oct 13 2023 12:47:07 GMT-0700 (PDT)
+* Fri Oct 27 2023 06:06:11 GMT-0700 (PDT)
 * Source doc: Speech transcription with Whisper v1.0 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text = ow.speech_transcription_whisper(filepath = '', model = '', hf_token = '', num_speakers = '', c_scale = '')
+transcript_json, transcript_text, transcript_summary = ow.speech_transcription_whisper(filepath = '', model = '', hf_token = '', language = '', min_speakers = '', max_speakers = '', context = '')
 ```
 
 
@@ -68,47 +68,101 @@ transcript_json, transcript_text = ow.speech_transcription_whisper(filepath = ''
 
 This function transcribes speech into text using [WhisperX](https://github.com/m-bain/whisperX), an open source library built atop [Whisper](https://github.com/openai/whisper#readme), a speech transcription model developed by [OpenAI](https://openai.com/research/whisper). The function allows for offline speech transcription where computational resources are available. It is best suited for researchers transcribing speech on institutional or cloud-based machines, ideally with GPU access.
 
-That being said, this function allows for two models, `tiny` or `large`. As the name suggests, the former model, which is [describe model size] could be run on personal machines, albeit on relatively short audio files. The latter model, which is [describe model size] requires [describe computational resources needed]. Naturally, transcription accuracy will be higher with the larger model. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required. 
+The function allows for multiple models, `tiny`, `small`, `medium`, `large` `and` `large-v2`. 
 
-The user will also need a Hugging Face token to access the underlying models. To acquire a token, create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation), [voice activity detection](https://huggingface.co/pyannote/voice-activity-detection), and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to create or access the token.
 
-Whisper automatically detects the language in the source audio and outputs the JSON in that language. The following languages are supported: Afrikaans, Arabic, Armenian, Azerbaijani, Belarusian, Bosnian, Bulgarian, Catalan, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Marathi, Maori, Nepali, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese, and Welsh.
+
+* The tiny model, with 39M parameters, is suitable for personal machines and can handle relatively short audio files. 
+* The small model, with 244M parameters, offers a balance of performance and file length. 
+* The medium model, with 769M parameters, is a step up for processing longer audio files. 
+* On the other hand, the large and large-v2 models, with 1550M parameters, demand GPU resources for efficient processing of large recordings. 
+
+Naturally, transcription accuracy will be higher with the larger model. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required. 
+
+The user will also need a Hugging Face token to access the underlying models. To acquire a token, they will need to create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation), [voice activity detection](https://huggingface.co/pyannote/voice-activity-detection), and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to access their token.
+
+Whisper can support several languages/dialects, namely Afrikaans, Arabic, Armenian, Azerbaijani, Belarusian, Bosnian, Bulgarian, Catalan, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Marathi, Maori, Nepali, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese, and Welsh. The language codes for each can be found below.
+
+If no language is specified, Whisper will automatically detect the language and process it as such. However, language classification accuracy may vary depending on the language and its similarity to other languages. We recommend always specifying the language, if known.
 
 
 #### 2.2.1 – Transcription only
 
 In case of a straightforward transcription, the function simply passes the source audio through Whisper.
 
-In `transcript_json`, a word-by-word transcript is saved as a JSON. It also identifies phrases.
+In `transcript_json`, a word-by-word and phrase-by-phrase transcript is saved as a JSON.
 
 In `transcript_text`, a string of the entire transcript, including punctuation, is saved.
 
 
 #### 2.2.2 – Transcription + Speaker labeling
 
-When the source audio contains multiple speakers, the user must specify the number of speakers using the `num_speakers` parameter. 
+When the source audio contains multiple speakers, the function will automatically label each speaker in the output JSON as `speaker0`, `speaker1`, `speaker2`, and so on at both the word and the phrase level.
 
-When this is done, the JSON output will label each speaker in the source audio word-by-word and phrase-by-phrase as `speaker0`, `speaker1`, `speaker2`, and so on.
+If the number of speakers in the source audio is known to the user, they may specify `max_speakers = n` to limit the number of speakers that will be labeled. Please note that this is only an upper limit. If the model detects fewer than the expected number of speakers, it will output the JSON as such.
 
-As can be expected, speaker labeling is not 100% accurate. It may be the case that a phrase labeled as one speaker may contain individual words that were labeled for another speaker.
+As is to be expected, speaker labeling is not 100% accurate.
+
+For phrases that are labeled as one speaker but contain words labeled for more than one speaker, each word’s speaker label will be reassigned to the phrase-level identification if it does not match the phrase’s speaker label.
+
+To allow for troubleshooting, when speaker labeling is occurring, the function will output a `transcript_summary`, a pandas dataframe with details on the speaker labeling conducted:
+
+
+<table>
+  <tr>
+   <td><code>speaker</code>
+   </td>
+   <td><code>words</code>
+   </td>
+   <td><code>percentage</code>
+   </td>
+  </tr>
+  <tr>
+   <td><code>speaker0</code>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><code>speaker1</code>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><code>...</code>
+   </td>
+   <td>
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+In this table, there will be a row for each speaker, with the `words` column specifying the number of words that were assigned to that speaker. The `percentage` column will divide the number of words spoken by that speaker by the total number of words in the source audio; all rows in this column should add up to 100.
 
 
 #### 2.2.3 – Transcription + Speaker labeling + Speaker identification
 
-If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `c_scale` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
+If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `context` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
 
-Then, at the phrase-by-phrase level, the speaker label is changed to either `clinician` or `participant`. Importantly, the function does not adjust word-by-word labels to maintain a higher level of accuracy for downstream analysis. 
+Then, at the word and phrase level, the speaker label is changed to either `clinician` or `participant`. 
 
-Note: When a scale is specified, the function assumes that the source audio contains two speakers and `num_speakers` is automatically set to 2. It does not need to be specified by the user.
+Note: When context is specified, the function assumes that the source audio contains two speakers and sets `speaker_labels = 'True'` and `max_speakers = 2`. These no longer need to be specified by the user.
 
-Currently supported clinical scales are:
+Currently supported contexts are two clinical scales:
 
 
 
-* MADRS, conducted in accordance with SIGMA, for which c_`scale = 'madrs'`.
-* PANSS, conducted in accordance with the SCI-PANSS, for which c_`scale = 'panss'`.
+* MADRS, conducted in accordance with SIGMA, for which `context = 'madrs'`.
+* PANSS, conducted in accordance with the SCI-PANSS, for which `context = 'panss'`.
 
-Speaker identification is done by comparing the transcribed text with expected rater prompts from the clinical scale. This comparison is done using the [name and hyperlink model] model, which works by [explain how it works and why it’s not just a string comparison]. The speaker whose audio more closely matches the expected rater prompts is labeled as the `clinician`, while the other speaker is labeled as the `participant`. This comparison is done in a manner that is agnostic of the language the speech is in.
+Speaker identification is done by comparing the transcribed text with expected rater prompts from the clinical scale. This comparison is done using a pre-trained multilingual [sentence transformer](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) model, which works by mapping different sentences to the pre-trained embedding space, based on their underlying meaning. The embeddings are compared using cosine similarity. The closer the embeddings are in similarity, the more similar they are in meaning. The speaker whose audio more closely matches the expected rater prompts is labeled as the `clinician`, while the other speaker is labeled as the `participant`. This comparison is done in a manner that is agnostic of the language the speech is in.
 
 
 ---
@@ -150,21 +204,53 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Description
    </td>
-   <td>Name of model the user wants to utilize, with the options being <code>vosk</code> or <code>whisperx</code>.
+   <td>Name of model the user wants to utilize, with the options being <code>tiny, small, medium, large and large-v2</code>.
    </td>
   </tr>
 </table>
 
 
 
-### 3.3 – `language`
+### 3.3 – `hf_token`
+
+
+<table>
+  <tr>
+   <td>
+<h3>Type</h3>
+
+
+   </td>
+   <td>
+<h3>String</h3>
+
+
+   </td>
+  </tr>
+  <tr>
+   <td>
+<h3>Description</h3>
+
+
+   </td>
+   <td>
+<h3>The user’s Hugging Face token as described in the function methods</h3>
+
+
+   </td>
+  </tr>
+</table>
+
+
+
+### 3.4 – `language`
 
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>String; optional, default is US English
+   <td>String; optional – if left empty; resorts to auto-detection
    </td>
   </tr>
   <tr>
@@ -177,67 +263,626 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.4 – `transcribe_interval`
-
-
 <table>
   <tr>
-   <td>Type
+   <td>english
    </td>
-   <td>List; optional, default is <code>[0]</code>
+   <td><code>en</code>
    </td>
   </tr>
   <tr>
-   <td>Description
+   <td>chinese
    </td>
-   <td>List specifying the start and end time (in seconds) of the audio file that the user wants to transcribe. For example, the user can input <code>[0, 10]</code> if they want to transcribe the first 10 seconds, <code>[11, 20]</code> if they want to transcribe a chunk in the middle of the video, or <code>[20]</code> if they want to transcribe everything after 20 seconds. 
+   <td><code>zh</code>
+   </td>
+  </tr>
+  <tr>
+   <td>german
+   </td>
+   <td><code>de</code>
+   </td>
+  </tr>
+  <tr>
+   <td>spanish
+   </td>
+   <td><code>es</code>
+   </td>
+  </tr>
+  <tr>
+   <td>russian
+   </td>
+   <td><code>ru</code>
+   </td>
+  </tr>
+  <tr>
+   <td>korean
+   </td>
+   <td><code>ko</code>
+   </td>
+  </tr>
+  <tr>
+   <td>french
+   </td>
+   <td><code>fr</code>
+   </td>
+  </tr>
+  <tr>
+   <td>japanese
+   </td>
+   <td><code>ja</code>
+   </td>
+  </tr>
+  <tr>
+   <td>portuguese
+   </td>
+   <td><code>pt</code>
+   </td>
+  </tr>
+  <tr>
+   <td>turkish
+   </td>
+   <td><code>tr</code>
+   </td>
+  </tr>
+  <tr>
+   <td>polish
+   </td>
+   <td><code>pl</code>
+   </td>
+  </tr>
+  <tr>
+   <td>catalan
+   </td>
+   <td><code>ca</code>
+   </td>
+  </tr>
+  <tr>
+   <td>dutch
+   </td>
+   <td><code>nl</code>
+   </td>
+  </tr>
+  <tr>
+   <td>arabic
+   </td>
+   <td><code>ar</code>
+   </td>
+  </tr>
+  <tr>
+   <td>swedish
+   </td>
+   <td><code>sv</code>
+   </td>
+  </tr>
+  <tr>
+   <td>italian
+   </td>
+   <td><code>it</code>
+   </td>
+  </tr>
+  <tr>
+   <td>indonesian
+   </td>
+   <td><code>id</code>
+   </td>
+  </tr>
+  <tr>
+   <td>hindi
+   </td>
+   <td><code>hi</code>
+   </td>
+  </tr>
+  <tr>
+   <td>finnish
+   </td>
+   <td><code>fi</code>
+   </td>
+  </tr>
+  <tr>
+   <td>vietnamese
+   </td>
+   <td><code>vi</code>
+   </td>
+  </tr>
+  <tr>
+   <td>hebrew
+   </td>
+   <td><code>he</code>
+   </td>
+  </tr>
+  <tr>
+   <td>ukrainian
+   </td>
+   <td><code>uk</code>
+   </td>
+  </tr>
+  <tr>
+   <td>greek
+   </td>
+   <td><code>el</code>
+   </td>
+  </tr>
+  <tr>
+   <td>malay
+   </td>
+   <td><code>ms</code>
+   </td>
+  </tr>
+  <tr>
+   <td>czech
+   </td>
+   <td><code>cs</code>
+   </td>
+  </tr>
+  <tr>
+   <td>romanian
+   </td>
+   <td><code>ro</code>
+   </td>
+  </tr>
+  <tr>
+   <td>danish
+   </td>
+   <td><code>da</code>
+   </td>
+  </tr>
+  <tr>
+   <td>hungarian
+   </td>
+   <td><code>hu</code>
+   </td>
+  </tr>
+  <tr>
+   <td>tamil
+   </td>
+   <td><code>ta</code>
+   </td>
+  </tr>
+  <tr>
+   <td>norwegian
+   </td>
+   <td><code>no</code>
+   </td>
+  </tr>
+  <tr>
+   <td>thai
+   </td>
+   <td><code>th</code>
+   </td>
+  </tr>
+  <tr>
+   <td>urdu
+   </td>
+   <td><code>ur</code>
+   </td>
+  </tr>
+  <tr>
+   <td>croatian
+   </td>
+   <td><code>hr</code>
+   </td>
+  </tr>
+  <tr>
+   <td>bulgarian
+   </td>
+   <td><code>bg</code>
+   </td>
+  </tr>
+  <tr>
+   <td>lithuanian
+   </td>
+   <td><code>lt</code>
+   </td>
+  </tr>
+  <tr>
+   <td>latin
+   </td>
+   <td><code>la</code>
+   </td>
+  </tr>
+  <tr>
+   <td>maori
+   </td>
+   <td><code>mi</code>
+   </td>
+  </tr>
+  <tr>
+   <td>malayalam
+   </td>
+   <td><code>ml</code>
+   </td>
+  </tr>
+  <tr>
+   <td>welsh
+   </td>
+   <td><code>cy</code>
+   </td>
+  </tr>
+  <tr>
+   <td>slovak
+   </td>
+   <td><code>sk</code>
+   </td>
+  </tr>
+  <tr>
+   <td>telugu
+   </td>
+   <td><code>te</code>
+   </td>
+  </tr>
+  <tr>
+   <td>persian
+   </td>
+   <td><code>fa</code>
+   </td>
+  </tr>
+  <tr>
+   <td>latvian
+   </td>
+   <td><code>lv</code>
+   </td>
+  </tr>
+  <tr>
+   <td>bengali
+   </td>
+   <td><code>bn</code>
+   </td>
+  </tr>
+  <tr>
+   <td>serbian
+   </td>
+   <td><code>sr</code>
+   </td>
+  </tr>
+  <tr>
+   <td>azerbaijani
+   </td>
+   <td><code>az</code>
+   </td>
+  </tr>
+  <tr>
+   <td>slovenian
+   </td>
+   <td><code>sl</code>
+   </td>
+  </tr>
+  <tr>
+   <td>kannada
+   </td>
+   <td><code>kn</code>
+   </td>
+  </tr>
+  <tr>
+   <td>estonian
+   </td>
+   <td><code>et</code>
+   </td>
+  </tr>
+  <tr>
+   <td>macedonian
+   </td>
+   <td><code>mk</code>
+   </td>
+  </tr>
+  <tr>
+   <td>breton
+   </td>
+   <td><code>br</code>
+   </td>
+  </tr>
+  <tr>
+   <td>basque
+   </td>
+   <td><code>eu</code>
+   </td>
+  </tr>
+  <tr>
+   <td>icelandic
+   </td>
+   <td><code>is</code>
+   </td>
+  </tr>
+  <tr>
+   <td>armenian
+   </td>
+   <td><code>hy</code>
+   </td>
+  </tr>
+  <tr>
+   <td>nepali
+   </td>
+   <td><code>ne</code>
+   </td>
+  </tr>
+  <tr>
+   <td>mongolian
+   </td>
+   <td><code>mn</code>
+   </td>
+  </tr>
+  <tr>
+   <td>bosnian
+   </td>
+   <td><code>bs</code>
+   </td>
+  </tr>
+  <tr>
+   <td>kazakh
+   </td>
+   <td><code>kk</code>
+   </td>
+  </tr>
+  <tr>
+   <td>albanian
+   </td>
+   <td><code>sq</code>
+   </td>
+  </tr>
+  <tr>
+   <td>swahili
+   </td>
+   <td><code>sw</code>
+   </td>
+  </tr>
+  <tr>
+   <td>galician
+   </td>
+   <td><code>gl</code>
+   </td>
+  </tr>
+  <tr>
+   <td>marathi
+   </td>
+   <td><code>mr</code>
+   </td>
+  </tr>
+  <tr>
+   <td>punjabi
+   </td>
+   <td><code>pa</code>
+   </td>
+  </tr>
+  <tr>
+   <td>sinhala
+   </td>
+   <td><code>si</code>
+   </td>
+  </tr>
+  <tr>
+   <td>khmer
+   </td>
+   <td><code>km</code>
+   </td>
+  </tr>
+  <tr>
+   <td>shona
+   </td>
+   <td><code>sn</code>
+   </td>
+  </tr>
+  <tr>
+   <td>yoruba
+   </td>
+   <td><code>yo</code>
+   </td>
+  </tr>
+  <tr>
+   <td>somali
+   </td>
+   <td><code>so</code>
+   </td>
+  </tr>
+  <tr>
+   <td>afrikaans
+   </td>
+   <td><code>af</code>
+   </td>
+  </tr>
+  <tr>
+   <td>occitan
+   </td>
+   <td><code>oc</code>
+   </td>
+  </tr>
+  <tr>
+   <td>georgian
+   </td>
+   <td><code>ka</code>
+   </td>
+  </tr>
+  <tr>
+   <td>belarusian
+   </td>
+   <td><code>be</code>
+   </td>
+  </tr>
+  <tr>
+   <td>tajik
+   </td>
+   <td><code>tg</code>
+   </td>
+  </tr>
+  <tr>
+   <td>sindhi
+   </td>
+   <td><code>sd</code>
+   </td>
+  </tr>
+  <tr>
+   <td>gujarati
+   </td>
+   <td><code>gu</code>
+   </td>
+  </tr>
+  <tr>
+   <td>amharic
+   </td>
+   <td><code>am</code>
+   </td>
+  </tr>
+  <tr>
+   <td>yiddish
+   </td>
+   <td><code>yi</code>
+   </td>
+  </tr>
+  <tr>
+   <td>lao
+   </td>
+   <td><code>lo</code>
+   </td>
+  </tr>
+  <tr>
+   <td>uzbek
+   </td>
+   <td><code>uz</code>
+   </td>
+  </tr>
+  <tr>
+   <td>faroese
+   </td>
+   <td><code>fo</code>
+   </td>
+  </tr>
+  <tr>
+   <td>haitian creole
+   </td>
+   <td><code>ht</code>
+   </td>
+  </tr>
+  <tr>
+   <td>pashto
+   </td>
+   <td><code>ps</code>
+   </td>
+  </tr>
+  <tr>
+   <td>turkmen
+   </td>
+   <td><code>tk</code>
+   </td>
+  </tr>
+  <tr>
+   <td>nynorsk
+   </td>
+   <td><code>nn</code>
+   </td>
+  </tr>
+  <tr>
+   <td>maltese
+   </td>
+   <td><code>mt</code>
+   </td>
+  </tr>
+  <tr>
+   <td>sanskrit
+   </td>
+   <td><code>sa</code>
+   </td>
+  </tr>
+  <tr>
+   <td>luxembourgish
+   </td>
+   <td><code>lb</code>
+   </td>
+  </tr>
+  <tr>
+   <td>myanmar
+   </td>
+   <td><code>my</code>
+   </td>
+  </tr>
+  <tr>
+   <td>tibetan
+   </td>
+   <td><code>bo</code>
+   </td>
+  </tr>
+  <tr>
+   <td>tagalog
+   </td>
+   <td><code>tl</code>
+   </td>
+  </tr>
+  <tr>
+   <td>malagasy
+   </td>
+   <td><code>mg</code>
+   </td>
+  </tr>
+  <tr>
+   <td>assamese
+   </td>
+   <td><code>as</code>
+   </td>
+  </tr>
+  <tr>
+   <td>tatar
+   </td>
+   <td><code>tt</code>
+   </td>
+  </tr>
+  <tr>
+   <td>hawaiian
+   </td>
+   <td><code>haw</code>
+   </td>
+  </tr>
+  <tr>
+   <td>lingala
+   </td>
+   <td><code>ln</code>
+   </td>
+  </tr>
+  <tr>
+   <td>hausa
+   </td>
+   <td><code>ha</code>
+   </td>
+  </tr>
+  <tr>
+   <td>bashkir
+   </td>
+   <td><code>ba</code>
+   </td>
+  </tr>
+  <tr>
+   <td>javanese
+   </td>
+   <td><code>jw</code>
+   </td>
+  </tr>
+  <tr>
+   <td>sundanese
+   </td>
+   <td><code>su</code>
    </td>
   </tr>
 </table>
 
 
 
-### 3.5 – `hf_token`
+### 3.5 – `max_speakers`
 
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>String; only needed if WhisperX is the model
+   <td>Integer; optional
    </td>
   </tr>
   <tr>
    <td>Description
    </td>
-   <td>The user’s Hugging Face token as described in the function methods
+   <td>This parameter sets the maximum number of speakers to be identified and labeled in audio or video transcriptions.
    </td>
   </tr>
 </table>
 
 
 
-### 3.6 – num_speakers
-
-
-<table>
-  <tr>
-   <td>Type
-   </td>
-   <td>String; optional, default is 1
-   </td>
-  </tr>
-  <tr>
-   <td>Description
-   </td>
-   <td>
-   </td>
-  </tr>
-</table>
-
-
-
-### 3.7 – `c_scale`
+### 3.6 – `context`
 
 
 <table>
@@ -298,7 +943,7 @@ Given the underlying models are large, if the user wants to conserve resources, 
   <tr>
    <td>Description
    </td>
-   <td>This is a word-by-word transcript saved as a JSON
+   <td>This is a word-wise and phrase-wise transcript saved as a JSON
    </td>
   </tr>
 </table>
@@ -318,7 +963,27 @@ Given the underlying models are large, if the user wants to conserve resources, 
   <tr>
    <td>Description
    </td>
-   <td>The transcription compiled into a string.
+   <td>The transcription, compiled into a string
+   </td>
+  </tr>
+</table>
+
+
+
+### 4.3 – `transcript_summary`
+
+
+<table>
+  <tr>
+   <td>Type
+   </td>
+   <td>Pandas Dataframe
+   </td>
+  </tr>
+  <tr>
+   <td>Description
+   </td>
+   <td>A dataframe that contains speaker labeling details conducted.
    </td>
   </tr>
 </table>
@@ -367,11 +1032,11 @@ Below are dependencies specific to calculation of this measure.
    </td>
   </tr>
   <tr>
-   <td> 
+   <td><a href="https://github.com/UKPLab/sentence-transformers">SentenceTransformer</a> 
    </td>
-   <td>
+   <td>Apache 2.0
    </td>
-   <td>
+   <td>A pre-trained BERT-based sentence transformer model to compute the similarity between the speech.
    </td>
   </tr>
 </table>
