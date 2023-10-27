@@ -1,3 +1,26 @@
+<!-- Output copied to clipboard! -->
+
+<!-----
+
+Yay, no errors, warnings, or alerts!
+
+Conversion time: 1.122 seconds.
+
+
+Using this Markdown file:
+
+1. Paste this output into your source file.
+2. See the notes and action items below regarding this conversion run.
+3. Check the rendered output (headings, lists, code blocks, tables) for proper
+   formatting and use a linkchecker before you publish this page.
+
+Conversion notes:
+
+* Docs to Markdown version 1.0β34
+* Fri Oct 27 2023 06:05:18 GMT-0700 (PDT)
+* Source doc: Speech transcription with Vosk v1.0 methods
+* Tables are currently converted to HTML tables.
+----->
 
 
 
