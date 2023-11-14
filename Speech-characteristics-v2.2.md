@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.949 seconds.
+Conversion time: 0.813 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Tue Nov 14 2023 15:26:02 GMT-0800 (PST)
+* Tue Nov 14 2023 15:28:24 GMT-0800 (PST)
 * Source doc: Speech characteristics v2.2 methods 
 * Tables are currently converted to HTML tables.
 ----->
@@ -84,7 +84,6 @@ The function’s first output is a `words` dataframe, which contains a row for e
 
 
 * Pause time before the word in seconds (`pre_word_pause`) \
- \
 Individual word timestamps in the input JSON are used to calculate pause lengths before each word. To avoid measurement of potential long silences prior to the start of speech in an audio file, the `pre_word_pause` for the _first_ word in every file is set to `NaN`. To distinguish `pre_word_pause` from `pre_turn_pause` as defined later in this document, `pre_word_pause` for the first word in each turn is also set to `NaN`.
 * Number of syllables, identified using [NLTK](https://github.com/nltk/nltk)’s SyllableTokenizer (`num_syllables`). This is an English-only measure.
 * Part of speech associated with the word, identified using [NLTK](https://github.com/nltk/nltk), as specified in the `part_of_speech` column; these are English only measures:
@@ -103,54 +102,31 @@ A turn is defined as a segment of speech by one speaker, i.e., everything that i
 
 
 * Pause time before the turn in seconds (`pre_turn_pause`) \
- \
-In case the first turn for the speaker is also the first turn in the audio file, this is set to NaN to correct for any potential delays between the start of the recording and the first detection of speech. \
-
+In case the first turn for the speaker is also the first turn in the audio file, this is set to NaN to correct for any potential delays between the start of the recording and the first detection of speech.
 * Total length of the turn in minutes (`turn_length_minutes`) \
- \
-This is the time between the beginning of the first word in the turn to the end of the last word in the turn, meaning it considers both words spoken and the pauses between those words. \
-
+This is the time between the beginning of the first word in the turn to the end of the last word in the turn, meaning it considers both words spoken and the pauses between those words.
 * Total number of words in the turn (`turn_length_words`) \
- \
-This is simply a count of the number of words detected in the turn. \
-
+This is simply a count of the number of words detected in the turn.
 * Rate of speech in words per minute (`words_per_min`) \
- \
-This is calculated by simply dividing `turn_length_words` by `turn_length_minutes` .  \
-
+This is calculated by simply dividing `turn_length_words` by `turn_length_minutes` . 
 * Articulation rate, i.e., syllables per minute (`syllables_per_min`) \
- \
-This is calculated by summing `num_syllables` from the per-word measures and dividing the sum by `turn_length_minutes`. This is an English-only measure. \
-
+This is calculated by summing `num_syllables` from the per-word measures and dividing the sum by `turn_length_minutes`. This is an English-only measure.
 * Speech percentage i.e., time spoken over total time (`speech_percentage`) \
- \
-This is the sum of time taken to speak every word in the turn divided by `turn_length_minutes` to quantify how much of the turn was spent speaking versus in the silences between words. \
-
+This is the sum of time taken to speak every word in the turn divided by `turn_length_minutes` to quantify how much of the turn was spent speaking versus in the silences between words.
 * Mean pause time between words in seconds (`mean_pause_length`) \
- \
-This is the mean of all the `pre_word_pause` measurements for all words in the turn. \
-
+This is the mean of all the `pre_word_pause` measurements for all words in the turn.
 * Pause variability in seconds (`pause_variability`) \
- \
-This is the variance of all the `pre_word_pause` measurements for all words in the turn \
-
+This is the variance of all the `pre_word_pause` measurements for all words in the turn
 * Emotional valence associated with the turn, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment):  \
- \
-To use these measures, we recommend that the `min_turn_length` argument be set to at least 5 words. These are English-only measures. \
-
+To use these measures, we recommend that the `min_turn_length` argument be set to at least 5 words. These are English-only measures.
     * Degree of positive valence ranging from 0-1 (`sentiment_pos`)
     * Degree of negative valence ranging from 0-1 (`sentiment_neg`)
     * Degree of neutral valence ranging from 0-1 (`sentiment_neu`)
-    * Degree of overall valence ranging from 0-1 (`sentiment_overall`) \
-
+    * Degree of overall valence ranging from 0-1 (`sentiment_overall`)
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (`mattr`) \
- \
-To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure. \
-
+To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure.
 * Flag for pre-turn pauses that are zero or negative, i.e. interruptions (`interrupt_flag`) \
- \
-This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`. \
-
+This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
 
 
 ### 2.3 – Summary
@@ -160,62 +136,39 @@ The `summary` dataframe compiles file-level information. In the case of a single
 
 
 * File length (`file_length`) \
- \
-This is the total length of the audio file in minutes \
-
+This is the total length of the audio file in minutes
 * Total length of speech in minutes (`speech_length_minutes`) \
- \
 Single speaker: time from the beginning of the first word to the end of the last word \
-Multiple speakers: sum of `turn_length_minutes` across all turns \
-
+Multiple speakers: sum of `turn_length_minutes` across all turns
 * Total number of words spoken (`speech_length_words`) across the whole file \
- \
 Single speaker: total count of words in the file \
-Multiple speakers: sum of `turn_length_words` across all turns \
-
+Multiple speakers: sum of `turn_length_words` across all turns
 * Rate of speech in words per minute (`words_per_min`) across the whole file \
- \
 Single speaker: `speech_length_words` / `speech_length_minutes` \
-Multiple speakers: mean `words_per_min` across all turns. \
-
+Multiple speakers: mean `words_per_min` across all turns.
 * Articulation rate i.e. syllables per minute (`syllables_per_min`) across the whole file \
- \
 Single speaker: `num_syllables` from all words / `speech_length_minutes \
-`Multiple speakers: mean `syllables_per_min` across all turns. \
-
+`Multiple speakers: mean `syllables_per_min` across all turns.
 * Speech percentage i.e., time spoken over total time (`speech_percentage`) \
- \
 Single speaker: Length of all words divided by `speech_length_minutes` \
-Multiple speakers: Mean `speech_percentage` across all turns \
-
+Multiple speakers: Mean `speech_percentage` across all turns
 * Mean pause time between words in seconds (`mean_pause_length`) \
- \
 Single speaker: Mean of `pre_word_pause` across all words in file \
-Multiple speakers: Mean of `mean_pause_length` across all turns in file  \
-
+Multiple speakers: Mean of `mean_pause_length` across all turns in file 
 * Pause variability in seconds (`mean_pause_variability`) \
- \
 Single speaker: Variability of `pre_word_pause` across all words in file \
-Multiple speakers: Mean of `pause_variability` across all turns in file  \
-
+Multiple speakers: Mean of `pause_variability` across all turns in file 
 * Emotional valence associated with the turn, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment) \
- \
 Single speaker: Calculated on a string of the entire transcript \
 Multiple speakers: Mean value across all turns in the file \
- \
- \
 To use these measures, we recommend that the `min_turn_length` argument be set to at least 5 words. These are English-only measures.
     * Degree of positive valence ranging from 0-1 (`sentiment_pos`)
     * Degree of negative valence ranging from 0-1 (`sentiment_neg`)
     * Degree of neutral valence ranging from 0-1 (`sentiment_neu`)
-    * Degree of overall valence ranging from 0-1 (`sentiment_overall`) \
-
+    * Degree of overall valence ranging from 0-1 (`sentiment_overall`)
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (`mattr`) \
- \
 Single speaker: Calculated on a string of the entire transcript \
 Multiple speakers: Mean value across all turns in the file \
- \
- \
 To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure. \
 
 
@@ -229,7 +182,6 @@ In addition to the variables above, files with multiple speakers and identified 
 * Mean length of turns in words spoken (`mean_turn_length_words`)
 * Mean pause time before each turn (`mean_pre_turn_pause`)
 * Speaker percentage (`speaker_percentage`) \
- \
 This is the percentage of the entire file that contained speech from this speaker rather than other speakers. It is calculated by dividing `speech_length_minutes` from the `summary` output by `file_length`.
 * Number of interruptions, i.e. negative pre-turn pauses (`num_interrupts`); the sum of interrupt flags from the `turns `summary.
 
