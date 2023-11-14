@@ -1,3 +1,134 @@
+<!-- Output copied to clipboard! -->
+
+<!-----
+
+Yay, no errors, warnings, or alerts!
+
+Conversion time: 0.739 seconds.
+
+
+Using this Markdown file:
+
+1. Paste this output into your source file.
+2. See the notes and action items below regarding this conversion run.
+3. Check the rendered output (headings, lists, code blocks, tables) for proper
+   formatting and use a linkchecker before you publish this page.
+
+Conversion notes:
+
+* Docs to Markdown version 1.0β34
+* Tue Nov 14 2023 15:29:32 GMT-0800 (PST)
+* Source doc: 3 – Release Notes
+* Tables are currently converted to HTML tables.
+----->
+
+
+
+### OpenWillis v1.6
+
+
+### Release date: Wednesday November 15th, 2023
+
+Version 1.6 brings significant changes leading to flexibility in speech transcription, speaker separation, and subsequent quantification of speech characteristics. 
+
+The user is now able to easily choose between different models for speech transcription and separate audio files with multiple speakers regardless of speech transcription model used. The speech characteristics function has been updated to support outputs from any of these routes.
+
+If you have feedback or questions, please [reach out](mailto:openwillis@brooklyn.health).
+
+**Contributors**
+
+
+
+* [vjbytes102](https://github.com/vjbytes102)
+* [anzarabbas](https://github.com/anzarabbas)
+
+**General updates**
+
+There are now three separate speech transcription functions: one using Vosk, one using WhisperX, and one using Amazon Transcribe, each with its own pros and cons as described below.
+
+
+<table>
+  <tr>
+   <td>Speech Transcription with Vosk
+   </td>
+   <td>Speech transcription conducted locally on a user’s machine; needs fewer computational resources but is less accurate
+   </td>
+  </tr>
+  <tr>
+   <td>Speech Transcription with Whisper
+   </td>
+   <td>Speech transcription conducted locally on a user’s machine; needs greater computational resources but is more accurate
+   </td>
+  </tr>
+  <tr>
+   <td>Speech Transcription with AWS
+   </td>
+   <td>Speech transcription conducted via the Amazon Transcribe API; requires (typically) paid access to the API and AWS resources
+   </td>
+  </tr>
+</table>
+
+
+The first speech transcription function does not provide speaker labels, whereas the latter two do. Consequently, there are now two different speaker separation functions:
+
+
+<table>
+  <tr>
+   <td>Speaker Separation without Labels
+   </td>
+   <td>Separates a source audio file with multiple speakers into individual audio files, one for each speaker, without needing prior labeling of speakers in the transcript JSON
+   </td>
+  </tr>
+  <tr>
+   <td>Speaker Separation with Labels
+   </td>
+   <td>Separates a source audio file with multiple speakers into individual audio files, one for each speaker, assuming prior labeling of speakers in the transcript JSON
+   </td>
+  </tr>
+</table>
+
+
+Finally, the Speech Characteristics function has been updated to support JSON transcripts from each of the speech transcription functions. It also contains bug fixes that were leading to certain variables not being calculated in certain contexts.
+
+
+---
+
+
+### OpenWillis v1.5
+
+**Release date**: Thursday Oct 5th, 2023
+
+Version 1.5 brings refined methods for speech transcription and speaker separation. OpenWillis is now able to use Whisper for speech transcription. This integration ensures consistent transcription accuracy, whether processed locally or on cloud-based servers, and introduces support for multiple languages.
+
+If you have feedback or questions, please [reach out](mailto:openwillis@brooklyn.health).
+
+**Contributors**
+
+
+
+* [vjbytes102](https://github.com/vjbytes102)
+* [anzarabbas](https://github.com/anzarabbas)
+
+**General updates**
+
+The speech transcription and speaker separation functions have been updated to allow for a processing workflow similar to that of the cloud-based speech transcription and speaker separation functions through the integration of Whisper as one of the transcription models available. This also prompted a revision to the Speech Characteristics function so that it may support JSON files produced by Whisper.
+
+**Speech transcription v2.0**
+
+The new speech transcription function can now use WhisperX to transcribe speech to text, which can label speakers in the case of multiple speakers and has integrated speaker identification in case of structured clinical interviews.
+
+**Speaker separation v2.0**
+
+The speaker separation function has been updated to support JSON files with labeled speakers that the user can now obtain by leaning on WhisperX during speech transcription. In this scenario, it simply splits the speakers based on the labels in the JSON file. 
+
+**Speech characteristics v2.1**
+
+The speech characteristics function now supports JSON files acquired through WhisperX. All output variables remain the same.
+
+
+---
+
+
 ### OpenWillis v1.4
 
 **Release date**: September 26th, 2023
