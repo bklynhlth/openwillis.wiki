@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 1.483 seconds.
+Conversion time: 0.828 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Fri Oct 27 2023 06:05:47 GMT-0700 (PDT)
+* Tue Nov 14 2023 15:03:18 GMT-0800 (PST)
 * Source doc: Speech transcription with AWS v1.0 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>
+   <td>November 14, 2023
    </td>
   </tr>
   <tr>
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text, transcript_summary = ow.speech_transcription_aws(s3uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '')
+transcript_json, transcript_text = ow.speech_transcription_aws(s3uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '')
 ```
 
 
@@ -92,50 +92,9 @@ When the source audio contains multiple speakers, the user may specify `speaker_
 
 When speaker labeling is enabled, the JSON output will label each speaker in the source audio word-by-word as `speaker0`, `speaker1`, `speaker2`, and so on. AWS limits labeling to 10 speakers.
 
-If the number of speakers in the source audio is known to the user, they may specify `max_speakers = n` to limit the number of speakers that will be labeled. Please note that this is only an upper limit. If the model detects fewer than the expected number of speakers, it will output the JSON as such.
+If the number of speakers in the source audio is known to the user, they may specify `max_speakers = n` to limit the number of speakers that will be labeled. Please note that this is only an upper limit. If the model detects fewer than the expected number of speakers, it will output the JSON as such. The default value here is 2 and cannot be lowered any further.
 
 As is to be expected, speaker labeling is not 100% accurate.
-
-To allow for troubleshooting, when speaker labeling is occurring, the function will output a `transcript_summary`, a pandas dataframe with details on the speaker labeling conducted:
-
-
-<table>
-  <tr>
-   <td><code>speaker</code>
-   </td>
-   <td><code>words</code>
-   </td>
-   <td><code>percentage</code>
-   </td>
-  </tr>
-  <tr>
-   <td><code>speaker0</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><code>speaker1</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><code>...</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-</table>
-
-
-In this table, there will be a row for each speaker, with the `words` column specifying the number of words that were assigned to that speaker. The `percentage` column will divide the number of words spoken by that speaker by the total number of words in the source audio; all rows in this column should add up to 100.
 
 
 #### 2.2.3 – Transcription + Speaker labeling + Speaker identification
@@ -144,7 +103,7 @@ If the source audio is a recording of a structured clinical interview, the user 
 
 Then, at the individual word level, the speaker label is changed to either `clinician` or `participant`. 
 
-Note: When context is specified, the function assumes that the source audio contains two speakers and sets `speaker_labels = 'True'` and `max_speakers = 2`. These no longer need to be specified by the user.
+When context is specified, the user must set `speaker_labels = 'True'` and `max_speakers = 2`.
 
 Currently supported contexts are two clinical scales:
 
@@ -315,7 +274,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Description
    </td>
-   <td>This parameter sets the maximum number of speakers to be identified and labeled in audio or video transcriptions.
+   <td>This parameter sets the maximum number of speakers to be identified and labeled in audio or video transcriptions. The default value is 2; AWS supports up to 10 speakers.
    </td>
   </tr>
 </table>
@@ -335,7 +294,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Description
    </td>
-   <td>In case the source audio is the recording of a known clinical scale, specification of the clinical scale. Current options are <code>madrs</code> and <code>panss</code>.
+   <td>In case the source audio is the recording of a known clinical scale, specification of the clinical scale. Current options are <code>madrs</code> and <code>panss</code>. To use this parameter, the user must set speaker_labels to True.
    </td>
   </tr>
 </table>
