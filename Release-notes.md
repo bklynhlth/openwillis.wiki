@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.739 seconds.
+Conversion time: 0.641 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Tue Nov 14 2023 15:29:32 GMT-0800 (PST)
+* Tue Nov 14 2023 15:29:55 GMT-0800 (PST)
 * Source doc: 3 – Release Notes
 * Tables are currently converted to HTML tables.
 ----->
@@ -26,8 +26,7 @@ Conversion notes:
 
 ### OpenWillis v1.6
 
-
-### Release date: Wednesday November 15th, 2023
+**Release date:** Wednesday November 15th, 2023
 
 Version 1.6 brings significant changes leading to flexibility in speech transcription, speaker separation, and subsequent quantification of speech characteristics. 
 
