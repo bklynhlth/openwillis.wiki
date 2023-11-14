@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.993 seconds.
+Conversion time: 0.531 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Fri Oct 27 2023 06:08:25 GMT-0700 (PDT)
+* Tue Nov 14 2023 15:10:09 GMT-0800 (PST)
 * Source doc: Speaker Separation without Labels v1.0 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>
+   <td>November 14th, 2023
    </td>
   </tr>
   <tr>
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-speaker_dict = ow.speaker_separation_nolabels(filepath = '', transcript_json = '', context = '')
+speaker_dict = ow.speaker_separation_nolabels(filepath = '', transcript_json = '', hf_token = '', context = '')
 ```
 
 
@@ -79,7 +79,9 @@ This function splits an audio file with multiple speakers into individual files 
 
 ### 2.1 – Speaker separation only
 
-The function uses the [pyannote](https://github.com/pyannote/pyannote-audio) speech diarization model to determine timepoints for when each speaker starts and finishes speaking. It relies on the JSON from the Speech Transcription with Vosk function to get timepoints for each word spoken, which it uses as guides when separating audio signals for each speaker. The result of this is a dictionary i.e., the `speaker_dict` output, with labels `speaker0`, `speaker1`, and so on.
+The function uses the [pyannote](https://github.com/pyannote/pyannote-audio) speech diarization model to determine timepoints for when each speaker starts and finishes speaking. It relies on the JSON from the Speech Transcription with Vosk function to get timepoints for each word spoken, which it uses as guides when separating audio signals for each speaker. The result of this is a dictionary, i.e., the `speaker_dict` output, with labels `speaker0`, `speaker1`, and so on.
+
+The user will also need a Hugging Face token to access the underlying models. To acquire a token, they will need to create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation) and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to access their token.
 
 
 ### 2.2 – Speaker separation + Speaker identification
@@ -149,7 +151,27 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 
 
 
-### 3.5 – `context`
+### 3.3 – `hf_token`
+
+
+<table>
+  <tr>
+   <td>Type
+   </td>
+   <td>String
+   </td>
+  </tr>
+  <tr>
+   <td>Description
+   </td>
+   <td>The user’s Hugging Face token as described in the function methods
+   </td>
+  </tr>
+</table>
+
+
+
+### 3.4 – `context`
 
 
 <table>
