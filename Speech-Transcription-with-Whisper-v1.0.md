@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 2.318 seconds.
+Conversion time: 1.323 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Fri Oct 27 2023 06:06:11 GMT-0700 (PDT)
+* Tue Nov 14 2023 14:50:08 GMT-0800 (PST)
 * Source doc: Speech transcription with Whisper v1.0 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>
+   <td>November 14, 2023
    </td>
   </tr>
   <tr>
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text, transcript_summary = ow.speech_transcription_whisper(filepath = '', model = '', hf_token = '', language = '', min_speakers = '', max_speakers = '', context = '')
+transcript_json, transcript_text = ow.speech_transcription_whisper(filepath = '', model = '', hf_token = '', language = '', min_speakers = '', max_speakers = '', context = '')
 ```
 
 
@@ -77,7 +77,7 @@ The function allows for multiple models, `tiny`, `small`, `medium`, `large` `and
 * The medium model, with 769M parameters, is a step up for processing longer audio files. 
 * On the other hand, the large and large-v2 models, with 1550M parameters, demand GPU resources for efficient processing of large recordings. 
 
-Naturally, transcription accuracy will be higher with the larger model. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required. 
+Naturally, transcription accuracy will be higher with the larger models. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required. 
 
 The user will also need a Hugging Face token to access the underlying models. To acquire a token, they will need to create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation), [voice activity detection](https://huggingface.co/pyannote/voice-activity-detection), and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to access their token.
 
@@ -104,47 +104,6 @@ If the number of speakers in the source audio is known to the user, they may spe
 As is to be expected, speaker labeling is not 100% accurate.
 
 For phrases that are labeled as one speaker but contain words labeled for more than one speaker, each word’s speaker label will be reassigned to the phrase-level identification if it does not match the phrase’s speaker label.
-
-To allow for troubleshooting, when speaker labeling is occurring, the function will output a `transcript_summary`, a pandas dataframe with details on the speaker labeling conducted:
-
-
-<table>
-  <tr>
-   <td><code>speaker</code>
-   </td>
-   <td><code>words</code>
-   </td>
-   <td><code>percentage</code>
-   </td>
-  </tr>
-  <tr>
-   <td><code>speaker0</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><code>speaker1</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><code>...</code>
-   </td>
-   <td>
-   </td>
-   <td>
-   </td>
-  </tr>
-</table>
-
-
-In this table, there will be a row for each speaker, with the `words` column specifying the number of words that were assigned to that speaker. The `percentage` column will divide the number of words spoken by that speaker by the total number of words in the source audio; all rows in this column should add up to 100.
 
 
 #### 2.2.3 – Transcription + Speaker labeling + Speaker identification
@@ -198,7 +157,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Type
    </td>
-   <td>String
+   <td>String; default is <code>tiny</code>
    </td>
   </tr>
   <tr>
@@ -216,27 +175,15 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 <table>
   <tr>
-   <td>
-<h3>Type</h3>
-
-
+   <td>Type
    </td>
-   <td>
-<h3>String</h3>
-
-
+   <td>String
    </td>
   </tr>
   <tr>
-   <td>
-<h3>Description</h3>
-
-
+   <td>Description
    </td>
-   <td>
-<h3>The user’s Hugging Face token as described in the function methods</h3>
-
-
+   <td>The user’s Hugging Face token as described in the function methods
    </td>
   </tr>
 </table>
@@ -902,28 +849,6 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.8 – `del_model`
-
-Given the underlying models are large, if the user wants to conserve resources, they may specify `del_model='True'`, in which case the function will clear the model after use. However, by default, `del_model='False'`.
-
-
-<table>
-  <tr>
-   <td>Type
-   </td>
-   <td>Boolean; optional, default is False
-   </td>
-  </tr>
-  <tr>
-   <td>Description
-   </td>
-   <td>The user should set this to True if they need to conserve computational resources
-   </td>
-  </tr>
-</table>
-
-
-
 ---
 
 
@@ -964,26 +889,6 @@ Given the underlying models are large, if the user wants to conserve resources, 
    <td>Description
    </td>
    <td>The transcription, compiled into a string
-   </td>
-  </tr>
-</table>
-
-
-
-### 4.3 – `transcript_summary`
-
-
-<table>
-  <tr>
-   <td>Type
-   </td>
-   <td>Pandas Dataframe
-   </td>
-  </tr>
-  <tr>
-   <td>Description
-   </td>
-   <td>A dataframe that contains speaker labeling details conducted.
    </td>
   </tr>
 </table>
