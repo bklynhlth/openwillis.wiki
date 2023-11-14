@@ -4,7 +4,7 @@
 
 Yay, no errors, warnings, or alerts!
 
-Conversion time: 1.656 seconds.
+Conversion time: 0.95 seconds.
 
 
 Using this Markdown file:
@@ -17,7 +17,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
-* Tue Oct 31 2023 05:35:07 GMT-0700 (PDT)
+* Tue Nov 14 2023 15:24:48 GMT-0800 (PST)
 * Source doc: Speech characteristics v2.2 methods 
 * Tables are currently converted to HTML tables.
 ----->
@@ -28,7 +28,7 @@ Conversion notes:
   <tr>
    <td>Date completed
    </td>
-   <td>
+   <td>November 14th, 2023
    </td>
   </tr>
   <tr>
@@ -56,7 +56,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-words, phrases, turns, summary = ow.speech_characteristics(transcript_json = '', language = '', speaker_label = '', min_turn_length = '')
+words, turns, summary = ow.speech_characteristics(transcript_json = '', language = '', speaker_label = '', min_turn_length = '')
 ```
 
 
@@ -72,7 +72,7 @@ By default, the function assumes the transcript contains speech in English and a
 
 By default, the function also assumes the transcript contains speech from one speaker and all measures below are calculated from the entire transcript. Per-turn measures are not populated in this case.
 
-In the case of multiple speakers labeled in the transcript, the user may define which speaker they want to quantify speech characteristics from using the `speaker_label` argument. All measures calculated will be only for that speaker. When a speaker is specified, per-turn measures are calculated.
+In the case of multiple speakers labeled in the transcript, the user must define which speaker they want to quantify speech characteristics from using the `speaker_label` argument. All measures calculated will be only for that speaker. When a speaker is specified, per-turn measures are indeed calculated.
 
 The user may wish to calculate per-turn measures only on turns meeting a minimum length requirement. To do so, they may specify the minimum number of words a turn must have using `min_turn_length`.
 
@@ -119,20 +119,14 @@ This is calculated by simply dividing `turn_length_words` by `turn_length_minute
 This is calculated by summing `num_syllables` from the per-word measures and dividing the sum by `turn_length_minutes`. This is an English-only measure.
 * Speech percentage i.e., time spoken over total time (`speech_percentage`) \
  \
-This is the sum of time taken to speak every word in the turn divided by `turn_length_minutes` to quantify how much of the turn was spent speaking versus in silence.
-* ~~Pause rate in pauses per minute (`pauses_per_min`)~~
+This is the sum of time taken to speak every word in the turn divided by `turn_length_minutes` to quantify how much of the turn was spent speaking versus in the silences between words.
 * Mean pause time between words in seconds (`mean_pause_length`) \
  \
-This is the mean of all the `pre_word_pause` measurements for all words in this turn.
+This is the mean of all the `pre_word_pause` measurements for all words in the turn.
 * Pause variability in seconds (`pause_variability`) \
  \
-This is the variability of all the `pre_word_pause` measurements for all words in this turn.
-* ~~Parts of speech used in the entire turn, with a column each for:~~
-    * `~~noun_percentage ~~`
-    * `~~verb_percentage~~`
-    * `~~adjective_percentage~~`
-    * `~~pronoun_percentage~~`
-* Emotional valence associated with the phrase, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment):  \
+This is the variance of all the `pre_word_pause` measurements for all words in the turn
+* Emotional valence associated with the turn, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment):  \
  \
 To use these measures, we recommend that the `min_turn_length` argument be set to at least 5 words. These are English-only measures.
     * Degree of positive valence ranging from 0-1 (`sentiment_pos`)
@@ -141,10 +135,10 @@ To use these measures, we recommend that the `min_turn_length` argument be set t
     * Degree of overall valence ranging from 0-1 (`sentiment_overall`)
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (`mattr`) \
  \
-To use this measure, we recommend that the min_turn_length argument be set to at least 5 words. This is an English-only measure.
-* Flag for negative pre-turn pause, i.e. interrupt (`interrupt_flag`) \
+To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure.
+* Flag for pre-turn pauses that are zero or negative, i.e. interruptions (`interrupt_flag`) \
  \
-This is set to `True` if pre-turn pause is negative (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
+This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
 
 
 ### 2.3 – Summary
@@ -176,7 +170,6 @@ Single speaker: `num_syllables` from all words / `speech_length_minutes \
  \
 Single speaker: Length of all words divided by `speech_length_minutes` \
 Multiple speakers: Mean `speech_percentage` across all turns
-* ~~Pause rate in pauses per minute (`pauses_per_min`) across the whole file.~~
 * Mean pause time between words in seconds (`mean_pause_length`) \
  \
 Single speaker: Mean of `pre_word_pause` across all words in file \
@@ -185,12 +178,7 @@ Multiple speakers: Mean of `mean_pause_length` across all turns in file
  \
 Single speaker: Variability of `pre_word_pause` across all words in file \
 Multiple speakers: Mean of `pause_variability` across all turns in file 
-* ~~Parts of speech used in the entire file, with a column each for:~~
-    * `~~noun_percentage ~~`
-    * `~~verb_percentage~~`
-    * `~~adjective_percentage~~`
-    * `~~pronoun_percentage~~`
-* Emotional valence associated with the phrase, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment) \
+* Emotional valence associated with the turn, calculated using [vaderSentiment](https://github.com/cjhutto/vaderSentiment) \
  \
 Single speaker: Calculated on a string of the entire transcript \
 Multiple speakers: Mean value across all turns in the file \
@@ -205,14 +193,13 @@ To use these measures, we recommend that the `min_turn_length` argument be set t
 Single speaker: Calculated on a string of the entire transcript \
 Multiple speakers: Mean value across all turns in the file \
  \
-To use this measure, we recommend that the min_turn_length argument be set to at least 5 words. This is an English-only measure.
+To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure.
 
 In addition to the variables above, files with multiple speakers and identified turns will also have the following variables populated:
 
 
 
 * Number of turns that met the minimum length threshold (`num_turns`)
-* Number of turns that did not meet the minimum length threshold (`num_turns_under_thresh`); this is left to NaN if the `min_turn_length` parameter was not defined.
 * Number of one-word turns (`num_one_word_turns`)
 * Mean length of turns in minutes (`mean_turn_length_minutes`)
 * Mean length of turns in words spoken (`mean_turn_length_words`)
@@ -220,7 +207,7 @@ In addition to the variables above, files with multiple speakers and identified 
 * Speaker percentage (`speaker_percentage`) \
  \
 This is the percentage of the entire file that contained speech from this speaker rather than other speakers. It is calculated by dividing `speech_length_minutes` from the `summary` output by `file_length`.
-* Number of interrupts, i.e. negative pre-turn pauses (`num_interrupts`); the sum of interrupt flags from the `turns `summary.
+* Number of interruptions, i.e. negative pre-turn pauses (`num_interrupts`); the sum of interrupt flags from the `turns `summary.
 
 
 ---
@@ -335,7 +322,7 @@ This is the percentage of the entire file that contained speech from this speake
 
 
 
-### 4.3 – `turns`
+### 4.2 – `turns`
 
 
 <table>
@@ -355,7 +342,7 @@ This is the percentage of the entire file that contained speech from this speake
 
 
 
-### 4.4 – `summary`
+### 4.3 – `summary`
 
 
 <table>
