@@ -2,7 +2,7 @@
 
 
 
-Conversion time: 1.253 seconds.
+Conversion time: 1.21 seconds.
 
 
 Using this Markdown file:
@@ -15,7 +15,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β35
-* Mon Feb 05 2024 09:18:31 GMT-0800 (PST)
+* Mon Feb 05 2024 13:40:42 GMT-0800 (PST)
 * Source doc: Speech characteristics v2.3 methods 
 * Tables are currently converted to HTML tables.
 ----->
@@ -48,7 +48,7 @@ Conversion notes:
 ---
 
 
-## 1 – Use
+### 1 – Use
 
 
 ```
@@ -62,7 +62,7 @@ words, turns, summary = ow.speech_characteristics(transcript_json = '', language
 ---
 
 
-## 2 – Methods
+### 2 – Methods
 
 This function measures speech characteristics from a transcript of an individual’s speech. The transcript inputted is the JSON output from any OpenWillis speech transcription function (Vosk, Whisper, or AWS).
 
@@ -75,7 +75,7 @@ In the case of multiple speakers labeled in the transcript, the user must define
 The user may wish to calculate per-turn measures only on turns meeting a minimum length requirement. To do so, they may specify the minimum number of words a turn must have using `min_turn_length`.
 
 
-### 2.1 – Per-word measures
+#### 2.1 – Per-word measures
 
 The function’s first output is a `words` dataframe, which contains a row for each word and measures specific to that word. This includes:
 
@@ -91,7 +91,7 @@ Individual word timestamps in the input JSON are used to calculate pause lengths
     * `pronoun`
 
 
-### 2.2 – Per-turn measures
+#### 2.2 – Per-turn measures
 
 When a `speaker_label` is specified, per-turn measures will be populated.
 
@@ -127,7 +127,7 @@ To use this measure, we recommend that the `min_turn_length` argument be set to 
 This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
 
 
-### 2.3 – Summary
+#### 2.3 – Summary
 
 The `summary` dataframe compiles file-level information. In the case of a single speaker, these measures are calculated by compiling information from the per-word measures output. In the case of multiple speakers, these are calculated by compiling information from the per-turn measures output.
 
@@ -183,10 +183,10 @@ _*variable not interpretable when min turn length is larger than 1_
 ---
 
 
-## 3 – Inputs
+### 3 – Inputs
 
 
-### 3.1 – `transcript_json`
+#### 3.1 – `transcript_json`
 
 
 <table>
@@ -206,7 +206,7 @@ _*variable not interpretable when min turn length is larger than 1_
 
 
 
-### 3.2 – `language`
+#### 3.2 – `language`
 
 
 <table>
@@ -226,7 +226,7 @@ _*variable not interpretable when min turn length is larger than 1_
 
 
 
-### 3.3 – `speaker_label`
+#### 3.3 – `speaker_label`
 
 
 <table>
@@ -246,7 +246,7 @@ _*variable not interpretable when min turn length is larger than 1_
 
 
 
-### 3.4 – `min_turn_length`
+#### 3.4 – `min_turn_length`
 
 
 <table>
@@ -269,10 +269,10 @@ _*variable not interpretable when min turn length is larger than 1_
 ---
 
 
-## 4 – Outputs
+### 4 – Outputs
 
 
-### 4.1 – `words`
+#### 4.1 – `words`
 
 
 <table>
@@ -292,7 +292,7 @@ _*variable not interpretable when min turn length is larger than 1_
 
 
 
-### 4.2 – `turns`
+#### 4.2 – `turns`
 
 
 <table>
@@ -312,7 +312,7 @@ _*variable not interpretable when min turn length is larger than 1_
 
 
 
-### 4.3 – `summary`
+#### 4.3 – `summary`
 
 
 <table>
@@ -335,7 +335,7 @@ _*variable not interpretable when min turn length is larger than 1_
 ---
 
 
-## 5 – Dependencies
+### 5 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
