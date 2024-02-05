@@ -1,29 +1,3 @@
-<!-- Output copied to clipboard! -->
-
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 1.107 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Tue Nov 14 2023 09:34:26 GMT-0800 (PST)
-* Source doc: GPS Analysis v1.0 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -34,7 +8,7 @@ Conversion notes:
   <tr>
    <td>Release where first appeared
    </td>
-   <td>v2.0
+   <td>OpenWillis v2.0
    </td>
   </tr>
   <tr>
@@ -66,7 +40,7 @@ hourly, daily, summary = ow.gps_analysis(data_path = '', timezone = 'US/Eastern'
 
 This function is used for summarizing geolocation information. Input is a CSV file containing timestamps, location information (latitude, longitude) and accuracy of GPS measurement from the source device.
 
-The GPS data is first processed using the [forest](https://github.com/onnela-lab/forest) library, which includes modules for GPS processing and imputation. The missing data are imputed using a bidirectional imputation algorithm described in _“[Bidirectional imputation of spatial GPS trajectories with missingness using sparse online Gaussian Process](https://pubmed.ncbi.nlm.nih.gov/34100950/)” _by G. Liu and J.P. Onnela. Then, the data are separated into flights and pauses, where a flight “is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause” (taken from [forest documentation](https://forest.beiwe.org/en/latest/jasmine.html)).
+The GPS data is first processed using the [forest](https://github.com/onnela-lab/forest) library, which includes modules for GPS processing and imputation. The missing data are imputed using a bidirectional imputation algorithm described in _“[Bidirectional imputation of spatial GPS trajectories with missingness using sparse online Gaussian Process](https://pubmed.ncbi.nlm.nih.gov/34100950/)”_ by G. Liu and J.P. Onnela. Then, the data are separated into flights and pauses, where a flight “is defined to be a longest straight-line trip of a particle from one location to another without a directional change or pause” (taken from [forest documentation](https://forest.beiwe.org/en/latest/jasmine.html)).
 
 This matrix of flights and pauses is then used to calculate summary statistics of interest, at an hourly or daily level. The timestamps are converted to date and time using the timezone string that corresponds to the location of the device. The possible values for timezone come from the [pytz](https://github.com/stub42/pytz) library and users can find a list of all possible values [here](https://gist.github.com/heyalexej/8bf688fd67d7199be4a1682b3eec7568). Home location is considered the place the source device spends the most amount of time at night between 7pm to 9am across the dataset.
 
@@ -520,4 +494,3 @@ Below are dependencies specific to calculation of this measure.
    </td>
   </tr>
 </table>
-
