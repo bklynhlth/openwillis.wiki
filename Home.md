@@ -8,7 +8,7 @@ It is freely available for non-commercial use ([see license](https://github.com/
 
 1. [Release notes](https://github.com/bklynhlth/openwillis/wiki/Release-notes)
 2. [Getting started](https://github.com/bklynhlth/openwillis/wiki/Getting-started)
-3. [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions)
+3. [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions-V1)
 4. [Research guidelines](https://github.com/bklynhlth/openwillis/wiki/Research-guidelines)
 
 Please report any issues using the [Issues](https://github.com/bklynhlth/openwillis/issues) tab.
