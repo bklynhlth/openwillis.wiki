@@ -37,13 +37,15 @@ conda activate openwillis_env
 ```
 
 
-Then, install `ffmpeg`, `portaudio`, and `pysoundfile`.
+Then, install `ffmpeg`, `portaudio`, `pysoundfile` and `forest`.
 
 
 ```
 conda install -c conda-forge ffmpeg
 conda install portaudio
 conda install pysoundfile -c conda-forge
+conda install git pip
+pip install git+https://github.com/onnela-lab/forest@5b9ba664cc09ac49f58e42cce3b271aa03a41967
 ```
 
 
