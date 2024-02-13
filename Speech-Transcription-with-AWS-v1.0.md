@@ -1,29 +1,3 @@
-<!-- Output copied to clipboard! -->
-
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 0.828 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Tue Nov 14 2023 15:03:18 GMT-0800 (PST)
-* Source doc: Speech transcription with AWS v1.0 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -77,7 +51,7 @@ The user will need to specify the AWS region as well as a job name. The job name
 Most importantly, the user will need to provide their AWS access key and secret key to be able to successfully call the function. The only exception to this is if the user is running the function from within an EC2 instance that by default has Amazon Transcribe access.
 
 
-#### 2.2.1 – Transcription only
+### 2.1 – Transcription only
 
 In case of a straightforward transcription, the function simply passes the source audio through the Amazon Transcribe API.
 
@@ -86,7 +60,7 @@ In `transcript_json`, a word-by-word transcript is saved as a JSON.
 In `transcript_text`, a string of the entire transcript, including punctuation, is saved.
 
 
-#### 2.2.2 – Transcription + Speaker labeling
+### 2.2 – Transcription + Speaker labeling
 
 When the source audio contains multiple speakers, the user may specify `speaker_labels = 'True'` to enable speaker labeling in the output JSON. The default value here is set to `'False'`.
 
@@ -97,7 +71,7 @@ If the number of speakers in the source audio is known to the user, they may spe
 As is to be expected, speaker labeling is not 100% accurate.
 
 
-#### 2.2.3 – Transcription + Speaker labeling + Speaker identification
+### 2.3 – Transcription + Speaker labeling + Speaker identification
 
 If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `context` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
 
