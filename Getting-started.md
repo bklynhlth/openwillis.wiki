@@ -100,4 +100,4 @@ Each function has a document that details its use, methods utilized, input and o
 
 We recommend you read over the documentation for each function in the [List of functions](https://github.com/bklynhlth/openwillis/wiki/2.-List-of-functions) to understand what the functions can do and how they can be useful. 
 
-After that, we urge you to read through the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines), which give necessary advice on how to use OpenWillis for scientific and clinical research including details on what input data should look like to ensure high measure quality and signal to noise ratio.
+After that, we urge you to read through the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/Research-guidelines), which give necessary advice on how to use OpenWillis for scientific and clinical research including details on what input data should look like to ensure high measure quality and signal to noise ratio.
