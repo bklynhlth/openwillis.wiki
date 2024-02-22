@@ -87,11 +87,11 @@ Below is an example use of the `facial_expressivity` function to calculate expre
 
 ```
 import openwillis as ow
-framewise_loc, framewise_disp, summary = ow.facial_expressivity('data/video.mp4', 'data/baseline.mp4')
+framewise_loc, framewise_disp, summary = ow.facial_expressivity('sample_data/expressive.mp4', 'sample_data/baseline.mp4')
 ```
 
 
-All OpenWillis functions are listed in the [List of Functions](https://github.com/bklynhlth/openwillis/wiki/2.-List-of-functions).
+All OpenWillis functions are listed in the [List of Functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions).
 
 Each function has a document that details its use, methods utilized, input and output parameters, primary outcome measures, and any additional information relevant for the use of the function.
 
