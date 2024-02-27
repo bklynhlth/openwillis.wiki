@@ -235,25 +235,18 @@ What the data frame looks like:
 
 <table>
   <tr>
-   <td><code>measures</code>
-   </td>
-   <td><code>value</code>
-   </td>
-  </tr>
-  <tr>
    <td><code>blinks</code>
    </td>
-   <td>
+   <td><code>blink_rate</code>
    </td>
   </tr>
   <tr>
-   <td><code>blink_rate</code>
+   <td>
    </td>
    <td>
    </td>
   </tr>
 </table>
-
 
 
 ## 5 – Dependencies
