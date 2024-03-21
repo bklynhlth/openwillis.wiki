@@ -1,10 +1,8 @@
-<!-- Output copied to clipboard! -->
-
 <!-----
 
-Yay, no errors, warnings, or alerts!
 
-Conversion time: 0.379 seconds.
+
+Conversion time: 0.466 seconds.
 
 
 Using this Markdown file:
@@ -16,9 +14,9 @@ Using this Markdown file:
 
 Conversion notes:
 
-* Docs to Markdown version 1.0β34
-* Thu Oct 05 2023 09:27:36 GMT-0700 (PDT)
-* Source doc: Untitled document
+* Docs to Markdown version 1.0β35
+* Thu Mar 21 2024 12:36:42 GMT-0700 (PDT)
+* Source doc: 2 – Getting Started
 * Tables are currently converted to HTML tables.
 ----->
 
@@ -37,21 +35,23 @@ conda activate openwillis_env
 ```
 
 
-Then, install `ffmpeg`, `portaudio`, `pysoundfile` and `forest`.
+Then, install `ffmpeg`, `portaudio`, and `pysoundfile`.
 
 
 ```
 conda install -c conda-forge ffmpeg
 conda install portaudio
 conda install pysoundfile -c conda-forge
-conda install git pip
-pip install git+https://github.com/onnela-lab/forest@5b9ba664cc09ac49f58e42cce3b271aa03a41967
 ```
 
 
-We have only installed and tested OpenWillis on Mac/Linux machines and not PCs.
+Note: We recommend using Miniforge3 instead of Anaconda on Mac machines due to the dependency on TensorFlow and other requirements. Install miniforge by using the below command.
 
-An unfortunate note: Because of the dependency on tensorflow and some other requirements, OpenWillis does not work on Macs with Apple silicon. There is a way around this, but it’s not straightforward. 
+
+```
+brew install miniforge
+```
+
 
 
 ### 2 – Installation
@@ -87,7 +87,7 @@ Below is an example use of the `facial_expressivity` function to calculate expre
 
 ```
 import openwillis as ow
-framewise_loc, framewise_disp, summary = ow.facial_expressivity('sample_data/expressive.mp4', 'sample_data/baseline.mp4')
+framewise_loc, framewise_disp, summary = ow.facial_expressivity('data/video.mp4', 'data/baseline.mp4')
 ```
 
 
@@ -98,6 +98,6 @@ Each function has a document that details its use, methods utilized, input and o
 
 ### 4 – Next steps
 
-We recommend you read over the documentation for each function in the [List of functions](https://github.com/bklynhlth/openwillis/wiki/2.-List-of-functions) to understand what the functions can do and how they can be useful. 
+We recommend you read over the documentation for each function in the [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions) to understand what the functions can do and how they can be useful. 
 
 After that, we urge you to read through the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/Research-guidelines), which give necessary advice on how to use OpenWillis for scientific and clinical research including details on what input data should look like to ensure high measure quality and signal to noise ratio.
