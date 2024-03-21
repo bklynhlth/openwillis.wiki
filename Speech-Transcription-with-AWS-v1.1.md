@@ -2,7 +2,7 @@
 
 
 
-Conversion time: 1.015 seconds.
+Conversion time: 1.108 seconds.
 
 
 Using this Markdown file:
@@ -15,7 +15,7 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β35
-* Tue Mar 19 2024 08:28:49 GMT-0700 (PDT)
+* Thu Mar 21 2024 10:03:43 GMT-0700 (PDT)
 * Source doc: Speech transcription with AWS v1.1 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -109,10 +109,10 @@ Currently supported contexts are the following clinical scales:
 
 * MADRS, conducted in accordance with SIGMA, for which `context = 'madrs'`.
 * PANSS, conducted in accordance with the SCI-PANSS, for which `context = 'panss'`.
-* HAM-A, conducted in accordance with HAMILTON ANXIETY RATING SCALE (SIGH-A), for which `context = 'ham-a'`.
+* HAM-A, conducted in accordance with Hamilton Anxiety Rating Scale (SIGH-A), for which `context = 'ham-a'`.
 * CAPS past week conducted in accordance with DSM-5 (CAPS-5) Past Week Version, for which `context = 'caps-past-week'`.
 * CAPS past month conducted in accordance with DSM-5 (CAPS-5) Past Month Version, for which `context = 'caps-past-month'`.
-* CAPS DSM IV conducted in accordance with CLINICIAN-ADMINISTERED PTSD SCALE FOR DSM-IV, for which `context = 'caps-iv'`.
+* CAPS DSM IV conducted in accordance with Clinician-Administered PTSD Scale For DSM-IV, for which `context = 'caps-iv'`.
 * MINI conducted in accordance with Version 7.0.2 for DSM-5, for which `context = 'mini'`.
 * CAINS conducted in accordance with CAINS (v1.0), for which `context = 'cains'`.
 
