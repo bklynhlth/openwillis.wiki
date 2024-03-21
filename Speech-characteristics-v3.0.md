@@ -98,7 +98,7 @@ Individual word timestamps in the input JSON are used to calculate pause lengths
     * `determiner`
 * Flag to identify whether the word is a first-person singular pronoun, i.e.  'I,' 'me,' 'my,' or 'mine’ (Andreasen & Pfohl, 1976; Tang et al., 2021). This is an English-only measure. (`first_person`)
 * Tense of verbs identified using [NLTK](https://github.com/nltk/nltk), i.e. whether the verb is in the past or present tense. This is an English-only measure. (`verb_tense`)
-* Speech coherence measures are also calculated at the word level:
+* Speech coherence measures are also calculated at the word level (_These measures are only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)_):
     * LLM measure of word coherence, indicating semantic similarity of each word to the immediately preceding word (Parola et al., 2023). (`word_coherence`)
     * LLM measure of word coherence (5-word window), indicating semantic similarity of each word in 5-words window (Parola et al., 2023). (`word_coherence_5`)
     * LLM measure of word coherence (10-word window), indicating semantic similarity of each word in 10-words window (Parola et al., 2023). (`word_coherence_10`)
@@ -139,7 +139,7 @@ To use these measures, we recommend that the `min_turn_length` argument be set t
 To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure.
 * First-person singular pronouns percentage, measured as the percentage of words in the utterance that are first-person singular pronouns (`first_person_percentage`)
 * First-person singular pronouns percentage x sentiment separated, measuring the interaction between the speech’s sentiment and the use of first person pronounce split into two variables (Dikaios et al., 2023)
-    * Positive measured as `(100-first_person_percentage)*sentiment_pos.`(`first_person_sentiment_positive`)
+    * Positive measured as `(100-first_person_percentage)*sentiment_pos`.(`first_person_sentiment_positive`)
     * Negative measured as `first_person_percentage*sentiment_neg`. (`first_person_sentiment_negative`)
 * Repeated words percentage, measured as the percentage of words in the utterance that are repeated (Stasak et al., 2019). (`word_repeat_percentage`)
 * Repeated phrase percentage, measured as the percentage of phrases in the utterance that are repeated (Stasak et al., 2019). (`phrase_repeat_percentage`)
@@ -148,10 +148,17 @@ To use this measure, we recommend that the `min_turn_length` argument be set to 
 
         This measure aims to answer the question: How much sense do consecutive sentences make? Do they veer off-topic, failing to address the original point or question?
 
+
+        _This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
+
     *  LLM measure of second-order sentence tangentiality, same as above, but instead of consecutive sentences we look at sentences that are separated from one sentence in the middle (Parola et al., 2023). (`second_order_sentence_tangeniality`)
+
+        _This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
+
     * LLM measure of response to the other speaker similarity, measured as the semantic similarity of current turn to previous turn of the other speaker (Tang et al., 2021). (`turn_to_turn_tangeniality`)
 
-        This measure makes more sense in a clinical interview context where the analysis is being run on the participant and aims to answer the question: How much sense does an answer to a question of the interviewer make?
+        This measure makes more sense in a clinical interview context where the analysis is being run on the participant and aims to answer the question: How much sense does an answer to a question of the interviewer make? \
+_This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
 
     * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), measured as the pseudo-perplexity of the turn and indicating how predictable the turn is (Parola et al., 2023). The exact mathematical formula used to calculate this measure is
 
@@ -160,6 +167,8 @@ $$
 $$
 
 where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model probability model used (e.g., BERT). (`semantic_perplexity`)
+        _This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)_
+
 
 * Flag for pre-turn pauses that are zero or negative, i.e. interruptions (`interrupt_flag`) \
 This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
@@ -205,7 +214,7 @@ To use this measure, we recommend that the <code>min_turn_length</code> argument
     Calculated on a string of the entire transcript
 
 * First-person singular pronouns percentage x sentiment separated, measuring the interaction between the speech’s sentiment and the use of first person pronounce split into two variables (Dikaios et al., 2023)
-    * Positive measured as `(100-first_person_percentage)*sentiment_pos.`(`first_person_sentiment_positive`)
+    * Positive measured as `(100-first_person_percentage)*sentiment_pos`.(`first_person_sentiment_positive`)
     * Negative measured as `first_person_percentage*sentiment_neg`. (`first_person_sentiment_negative`)
     * Overall measured as mixed average of other two measures (i.e. `first_person_sentiment_positive` if a turn is positive or `first_person_sentiment_negative` if turn is negative averaged across turns if multiple speakers or across entire text) (`first_person_sentiment_overall`)
 
@@ -228,7 +237,7 @@ To use this measure, we recommend that the <code>min_turn_length</code> argument
 
     _Multiple speakers: averaged measure across turns_
 
-* Means and variances of speech coherence measures calculated at the word level:
+* Means and variances of speech coherence measures calculated at the word level (_These measures are only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)_):
     * LLM measure of word coherence, indicating semantic similarity of each word to the immediately preceding word. (`word_coherence_mean` and `word_coherence_var`)
     * LLM measure of word coherence (5-word window), indicating semantic similarity of each word in 5-words window. (`word_coherence_5_mean` and `word_coherence_5_var`)
     * LLM measure of word coherence (10-word window), indicating semantic similarity of each word in 10-words window. (`word_coherence_10_mean` and `word_coherence_10_var`)
@@ -250,12 +259,15 @@ _*variable not interpretable when min turn length is larger than 1_
 * Means and variances of speech coherence measures calculated at the turn level:
     * LLM measure of sentence tangentiality, measured as the average semantic similarity of each phrase in the turn to the previous phrase in the turn. (`first_order_sentence_tangeniality_mean` and `first_order_sentence_tangeniality_var`)
 
-        This measure aims to answer the question: How much sense do consecutive sentences make? Do they veer off-topic, failing to address the original point or question?
+        This measure aims to answer the question: How much sense do consecutive sentences make? Do they veer off-topic, failing to address the original point or question? \
+_This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
 
-    *  LLM measure of second-order sentence tangentiality, same as above, but instead of consecutive sentences we look at sentences that are separated from one sentence in the middle. (`second_order_sentence_tangeniality_mean` and `second_order_sentence_tangeniality_var`)
+    *  LLM measure of second-order sentence tangentiality, same as above, but instead of consecutive sentences we look at sentences that are separated from one sentence in the middle. (`second_order_sentence_tangeniality_mean` and `second_order_sentence_tangeniality_var`) \
+_This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
     * LLM measure of response to the other speaker similarity, measured as the semantic similarity of current turn to previous turn of the other speaker. (`turn_to_turn_tangeniality_mean` and `turn_to_turn_tangeniality_var`)
 
-        This measure makes more sense in a clinical interview context where the analysis is being run on the participant and aims to answer the question: How much sense does an answer to a question of the interviewer make?
+        This measure makes more sense in a clinical interview context where the analysis is being run on the participant and aims to answer the question: How much sense does an answer to a question of the interviewer make? \
+_This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)_
 
     * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), measured as the pseudo-perplexity of the turn and indicating how predictable the turn is. The exact mathematical formula used to calculate this measure is
 
@@ -266,6 +278,8 @@ $$
 $$
 
 where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model probability model used (BERT). (`semantic_perplexity_mean` and `semantic_perplexity_var`)
+        _This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)_
+
 
 * LLM measure of response to the other speaker similarity slope, calculated as the slope of the `turn_to_turn_tangeniality` measure on the duration of the interview (`turn_to_turn_tangeniality_slope`)
 
