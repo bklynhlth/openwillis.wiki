@@ -1,3 +1,80 @@
+<!-----
+
+
+
+Conversion time: 0.557 seconds.
+
+
+Using this Markdown file:
+
+1. Paste this output into your source file.
+2. See the notes and action items below regarding this conversion run.
+3. Check the rendered output (headings, lists, code blocks, tables) for proper
+   formatting and use a linkchecker before you publish this page.
+
+Conversion notes:
+
+* Docs to Markdown version 1.0β35
+* Thu Mar 21 2024 12:34:44 GMT-0700 (PDT)
+* Source doc: 3 – Release Notes
+----->
+
+
+
+### OpenWillis v2.1
+
+**Release date:** Tuesday March 19th, 2024
+
+Version 2.1 adds new measures in vocal acoustics and speech characteristics analyses, specifically relating to MDD, Schizophrenia and Parkinson's Disease. It also increases support for speaker identification (in speech transcription functions) for more clinical interview scripts.
+
+If you have feedback or questions, please bring it up in the Discussion tab
+
+**Contributors**
+
+
+
+* [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
+* [vjbytes102](https://github.com/vjbytes102)
+* [anzarabbas](https://github.com/anzarabbas)
+* [maworthington](https://github.com/maworthington)
+
+**Speech characteristics v3.0**
+
+New measures based on recent reports in the scientific literature on speech characteristics associated with schizophrenia and depression; now includes variables such as speech coherence, sentence tangentiality, semantic perplexity, and improved measurement of parts of speech.
+
+**Vocal acoustics v2.0**
+
+New measures are added that are grouped in several categories:
+
+
+
+* Relative variations and durations of pauses related to Parkinson’s Disease
+* Depression related cepstral variables
+* Vocal tremor variables (to be run in sustained vowel phonation)
+* Advanced variables in Normalized Amplitude Quotient (NAQ), opening quotient (OQ) and Harmonic Richness Factor (HRF)
+
+Added functionality to only compute sets of variables if desired, to avoid unnecessary computational burden, using the `option` parameter.
+
+Removed:
+
+
+
+* Min/max features, which we noticed were not useful or interpretable
+* Pause characteristics (these were redundant with speech characteristics)
+
+**Speech Transcription with AWS v1.1/ Speech Transcription with Whisper v1.1**
+
+Added more clinical interview support for:
+
+
+
+* HAM-A, conducted in accordance with Hamilton Anxiety Rating Scale (SIGH-A)
+* CAPS past week conducted in accordance with DSM-5 (CAPS-5) Past Week Version
+* CAPS past month conducted in accordance with DSM-5 (CAPS-5) Past Month Version
+* CAPS DSM IV conducted in accordance with Clinician-Administered PTSD Scale For DSM-IV.
+* MINI conducted in accordance with Version 7.0.2 for DSM-5
+* CAINS conducted in accordance with CAINS (v1.0)
+
 
 ### OpenWillis v2.0
 
@@ -5,9 +82,10 @@
 
 Version 2.0 adds support for GPS analysis and addresses potential issues caused by the `min_turn_length` functionality in the speech characteristics function.
 
-If you have feedback or questions, please bring it up in the Dicussions tab
+If you have feedback or questions, please bring it up in the Discussions tab
 
 **Contributors**
+
 
 
 * [vjbytes102](https://github.com/vjbytes102)
