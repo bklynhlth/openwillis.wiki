@@ -23,7 +23,7 @@ Conversion notes:
 
 ### OpenWillis v2.1
 
-**Release date:** Tuesday March 21st, 2024
+**Release date:** Thursday March 21st, 2024
 
 Version 2.1 adds new measures in vocal acoustics and speech characteristics analyses, specifically relating to MDD, Schizophrenia and Parkinson's Disease. It also increases support for speaker identification (in speech transcription functions) for more clinical interview scripts.
 
