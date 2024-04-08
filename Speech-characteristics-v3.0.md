@@ -137,7 +137,7 @@ To use these measures, we recommend that the `min_turn_length` argument be set t
     * Degree of overall valence ranging from 0-1 (`sentiment_overall`)
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (`mattr`) \
 To use this measure, we recommend that the `min_turn_length` argument be set to at least 5 words. This is an English-only measure.
-* First-person singular pronouns percentage, measured as the percentage of words in the utterance that are first-person singular pronouns (`first_person_percentage`)
+* First-person singular pronouns percentage, measured as the percentage of pronouns in the utterance that are first-person singular pronouns (`first_person_percentage`)
 * First-person singular pronouns percentage x sentiment separated, measuring the interaction between the speech’s sentiment and the use of first person pronounce split into two variables (Dikaios et al., 2023)
     * Positive measured as `(100-first_person_percentage)*sentiment_pos`.(`first_person_sentiment_positive`)
     * Negative measured as `first_person_percentage*sentiment_neg`. (`first_person_sentiment_negative`)
@@ -209,7 +209,7 @@ To use these measures, we recommend that the <code>min_turn_length</code> argume
 * Lexical diversity as measured by the moving average type token ratio (MATTR) score (<code>mattr</code>) \
 Calculated on a string of the entire transcript \
 To use this measure, we recommend that the <code>min_turn_length</code> argument be set to at least 5 words. This is an English-only measure.
-* First-person singular pronouns percentage, measured as the percentage of words in the speech that are first-person singular pronouns (<code>first_person_percentage</code>)
+* First-person singular pronouns percentage, measured as the percentage of pronouns in the speech that are first-person singular pronouns (<code>first_person_percentage</code>)
 
     Calculated on a string of the entire transcript
 
