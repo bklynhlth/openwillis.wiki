@@ -54,7 +54,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text = ow.speech_transcription_aws(s3uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '')
+transcript_json, transcript_text = ow.speech_transcription_aws(s3_uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '')
 ```
 
 
