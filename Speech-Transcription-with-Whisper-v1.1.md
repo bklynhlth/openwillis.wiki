@@ -2,7 +2,7 @@
 
 
 
-Conversion time: 2.008 seconds.
+Conversion time: 1.82 seconds.
 
 
 Using this Markdown file:
@@ -14,8 +14,8 @@ Using this Markdown file:
 
 Conversion notes:
 
-* Docs to Markdown version 1.0β35
-* Thu Mar 21 2024 10:04:10 GMT-0700 (PDT)
+* Docs to Markdown version 1.0β36
+* Wed May 29 2024 11:36:23 GMT-0700 (PDT)
 * Source doc: Speech transcription with Whisper v1.1 methods
 * Tables are currently converted to HTML tables.
 ----->
@@ -54,7 +54,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text = ow.speech_transcription_whisper(filepath = '', model = '', hf_token = '', language = '', min_speakers = '', max_speakers = '', context = '')
+transcript_json, transcript_text = ow.speech_transcription_whisper(filepath = '', model = '', compute_type = '', batch_size = '', hf_token = '', language = '', min_speakers = '', max_speakers = '', context = '')
 ```
 
 
@@ -75,7 +75,7 @@ The function allows for multiple models, `tiny`, `small`, `medium`, `large` `and
 * The medium model, with 769M parameters, is a step up for processing longer audio files. 
 * On the other hand, the large and large-v2 models, with 1550M parameters, demand GPU resources for efficient processing of large recordings. 
 
-Naturally, transcription accuracy will be higher with the larger models. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required. 
+Naturally, transcription accuracy will be higher with the larger models. There is also the option to change the default compute type and batch size for the transcription. Refer to the WhisperX [instruction set](https://github.com/m-bain/whisperX#setup-%EF%B8%8F) for further information on the computational resources required.
 
 The user will also need a Hugging Face token to access the underlying models. To acquire a token, they will need to create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation), [voice activity detection](https://huggingface.co/pyannote/voice-activity-detection), and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to access their token.
 
@@ -174,7 +174,47 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.3 – `hf_token`
+### 3.3 – `compute_type`
+
+
+<table>
+  <tr>
+   <td>Type
+   </td>
+   <td>String; default is <code>int16</code>
+   </td>
+  </tr>
+  <tr>
+   <td>Description
+   </td>
+   <td>The type of computation to be used during transcription. Only if running on CPU, if running on GPU `compute_type` will be <code>float16</code>.
+   </td>
+  </tr>
+</table>
+
+
+
+### 3.4 – `batch_size`
+
+
+<table>
+  <tr>
+   <td>Type
+   </td>
+   <td>Integer; default is <code>16</code>
+   </td>
+  </tr>
+  <tr>
+   <td>Description
+   </td>
+   <td>The number of audio samples to be processed together in one batch during transcription. Adjusting this can help manage memory usage and processing speed.
+   </td>
+  </tr>
+</table>
+
+
+
+### 3.5 – `hf_token`
 
 
 <table>
@@ -194,7 +234,7 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.4 – `language`
+### 3.6 – `language`
 
 
 <table>
@@ -813,7 +853,7 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.5 – `max_speakers`
+### 3.7 – `max_speakers`
 
 
 <table>
@@ -833,7 +873,7 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 
 
-### 3.6 – `context`
+### 3.8 – `context`
 
 
 <table>
@@ -846,7 +886,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Description
    </td>
-   <td>In case the source audio is the recording of a known clinical scale, specification of the clinical scale. Current options are <code>madrs</code> and <code>panss</code>. If scale is provided, <code>num_speakers</code> is assumed to be 2.
+   <td>In case the source audio is the recording of a known clinical scale, specification of the clinical scale. If scale is provided, <code>num_speakers</code> is assumed to be 2.
    </td>
   </tr>
 </table>
