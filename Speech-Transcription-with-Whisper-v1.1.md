@@ -187,7 +187,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   <tr>
    <td>Description
    </td>
-   <td>The type of computation to be used during transcription. Only if running on CPU, if running on GPU `compute_type` will be <code>float16</code>.
+   <td>The type of computation to be used during transcription. Only if running on CPU, if running on GPU <code>compute_type</code> will be <code>float16</code>.
    </td>
   </tr>
 </table>
