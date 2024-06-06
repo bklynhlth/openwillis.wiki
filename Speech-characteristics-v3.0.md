@@ -59,7 +59,7 @@ You have some equations: look for ">>>>>  gd2md-html alert:  equation..." in out
 ```
 import openwillis as ow
 
-words, turns, summary = ow.speech_characteristics(transcript_json = '', language = '', speaker_label = '', min_turn_length = '')
+words, turns, summary = ow.speech_characteristics(json_conf = '', language = '', speaker_label = '', min_turn_length = '')
 ```
 
 
@@ -294,7 +294,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 ### 3 – Inputs
 
 
-#### 3.1 – `transcript_json`
+#### 3.1 – `json_conf`
 
 
 <table>
