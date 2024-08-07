@@ -108,7 +108,7 @@ A new function for GPS analysis was added; it calculates clinically meaningful m
 
 * Time and speed of travel
 * Time spent idle
-* home related variables, such as time spent at home and maximum distance from home during
+* home related variables, such as time spent at home and maximum distance from home
 
 
 ---
