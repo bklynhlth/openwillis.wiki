@@ -54,7 +54,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-framewise, summary = ow.vocal_acoustics(audio_path = 'audio.wav', option = 'simple')
+framewise, summary = ow.vocal_acoustics(audio_path = 'audio.wav', voiced_segments = False, option = 'simple')
 ```
 
 
@@ -73,7 +73,7 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
     * [Formant frequencies](https://en.wikipedia.org/wiki/Formant) 1 through 4 (f1, f2, f3, and f4), measured in Hertz
     * Loudness, measured in decibels
     * [Harmonics-to-noise ratio](https://www.sciencedirect.com/science/article/pii/S1877050918316739) (hnr)
-* In the **summary** output, the mean, standard deviation, and range of each of the variables from the first step are saved. 
+* In the **summary** output, the mean, standard deviation, and range of each of the variables from the first step are saved. If `voiced_segments = True`, then the summary measures are calculated on voiced segments over 100ms only. Threshold of 100ms is chosen to only measure on meaningful segments of speech that were not detected by accident (Kovac et al., 2023).
 * The pause information is compiled into three variables, also saved in **summary**: 
     * Number of pauses per minute (`pause_rate`)
     * Mean duration of pauses (`pause_meandur`), measured in seconds
@@ -153,7 +153,27 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 
 
 
-#### 3.2 – option
+#### 3.2 – voiced_segments
+
+
+<table>
+  <tr>
+   <td>Type
+   </td>
+   <td>bool
+   </td>
+  </tr>
+  <tr>
+   <td>Description
+   </td>
+   <td>Default is True. Set to True to only summarize framewise measures on voiced segments over 100ms, while False to summarize framewise measures across all frames.
+   </td>
+  </tr>
+</table>
+
+
+
+#### 3.3 – option
 
 
 <table>
