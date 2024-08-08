@@ -546,23 +546,16 @@ Below are dependencies specific to calculation of this measure.
 
 ### 6 – References
 
+Andreasen, N., & Pfohl, B. (1976). Linguistic Analysis of Speech in Affective Disorders. _Archives of General Psychiatry_, _33_(11), 1361. https://doi.org/10.1001/archpsyc.1976.01770110089009
 
-    Andreasen, N., & Pfohl, B. (1976). Linguistic Analysis of Speech in Affective Disorders. _Archives of General Psychiatry_, _33_(11), 1361. https://doi.org/10.1001/archpsyc.1976.01770110089009
+Dikaios, K., Rempel, S., Dumpala, S. H., Oore, S., Kiefte, M., & Uher, R. (2023). Applications of Speech Analysis in Psychiatry. _Harvard Review of Psychiatry_, _31_(1), 1–13. https://doi.org/10.1097/hrp.0000000000000356
 
+Elvevåg, B., Foltz, P. W., Weinberger, D. R., & Goldberg, T. E. (2007). Quantifying incoherence in speech: An automated methodology and novel application to schizophrenia. _Schizophrenia Research_, _93_(1–3), 304–316. https://doi.org/10.1016/j.schres.2007.03.001
 
-    Dikaios, K., Rempel, S., Dumpala, S. H., Oore, S., Kiefte, M., & Uher, R. (2023). Applications of Speech Analysis in Psychiatry. _Harvard Review of Psychiatry_, _31_(1), 1–13. https://doi.org/10.1097/hrp.0000000000000356
+He, R., Palominos, C., Zhang, H., Alonso-Sánchez, M. F., Palaniyappan, L., & Hinzen, W. (2024). Navigating the semantic space: unraveling the structure of meaning in psychosis using different computational language models. _Psychiatry Research_, _333_, 115752. https://doi.org/10.1016/j.psychres.2024.115752
 
+Parola, A., Lin, J. M., Simonsen, A., Bliksted, V., Zhou, Y., Wang, H., Inoue, L., Koelkebeck, K., & Fusaroli, R. (2023). Speech disturbances in schizophrenia: Assessing cross-linguistic generalizability of NLP automated measures of coherence. _Schizophrenia Research_, _259_, 59–70. https://doi.org/10.1016/j.schres.2022.07.002
 
-    Elvevåg, B., Foltz, P. W., Weinberger, D. R., & Goldberg, T. E. (2007). Quantifying incoherence in speech: An automated methodology and novel application to schizophrenia. _Schizophrenia Research_, _93_(1–3), 304–316. https://doi.org/10.1016/j.schres.2007.03.001
+Stasak, B., Epps, J., & Goecke, R. (2019). Automatic depression classification based on affective read sentences: Opportunities for text-dependent analysis. _Speech Communication_, _115_, 1–14. https://doi.org/10.1016/j.specom.2019.10.003
 
-
-    He, R., Palominos, C., Zhang, H., Alonso-Sánchez, M. F., Palaniyappan, L., & Hinzen, W. (2024). Navigating the semantic space: unraveling the structure of meaning in psychosis using different computational language models. _Psychiatry Research_, _333_, 115752. https://doi.org/10.1016/j.psychres.2024.115752
-
-
-    Parola, A., Lin, J. M., Simonsen, A., Bliksted, V., Zhou, Y., Wang, H., Inoue, L., Koelkebeck, K., & Fusaroli, R. (2023). Speech disturbances in schizophrenia: Assessing cross-linguistic generalizability of NLP automated measures of coherence. _Schizophrenia Research_, _259_, 59–70. https://doi.org/10.1016/j.schres.2022.07.002
-
-
-    Stasak, B., Epps, J., & Goecke, R. (2019). Automatic depression classification based on affective read sentences: Opportunities for text-dependent analysis. _Speech Communication_, _115_, 1–14. https://doi.org/10.1016/j.specom.2019.10.003
-
-
-    Tang, S. X., Kriz, R., Cho, S., Park, S. J., Harowitz, J., Gur, R. E., Bhati, M. T., Wolf, D. H., Sedoc, J., & Liberman, M. (2021). Natural language processing methods are sensitive to sub-clinical linguistic differences in schizophrenia spectrum disorders. _Npj Schizophrenia_, _7_(1). https://doi.org/10.1038/s41537-021-00154-3
+Tang, S. X., Kriz, R., Cho, S., Park, S. J., Harowitz, J., Gur, R. E., Bhati, M. T., Wolf, D. H., Sedoc, J., & Liberman, M. (2021). Natural language processing methods are sensitive to sub-clinical linguistic differences in schizophrenia spectrum disorders. _Npj Schizophrenia_, _7_(1). https://doi.org/10.1038/s41537-021-00154-3
