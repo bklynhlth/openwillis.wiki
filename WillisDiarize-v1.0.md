@@ -31,7 +31,7 @@
 ```
 import openwillis as ow
 
-framewise, summary = ow.vocal_acoustics(audio_path = 'audio.wav', option = 'simple')
+transcript_json_corrected = ow.diarization_correction(transcript_json = ‘’, model_name = ‘’, huggingface_token = ‘’, context = ‘’)
 ```
 
 
