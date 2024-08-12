@@ -19,6 +19,54 @@ Conversion notes:
 * Source doc: 3 – Release Notes
 ----->
 
+### OpenWillis v2.2
+
+**Release date:** Friday August 9th, 2024
+
+Version 2.2 introduces new capabilities to improve speaker labeling during speaker separation. It also introduces new features for preprocessing videos with multiple speakers to better support downstream facial expressivity and emotional expressivity features.     
+
+If you have feedback or questions, please bring it up in the Discussion tab. 
+
+**Contributors**
+* [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
+* [vjbytes102](https://github.com/vjbytes102)
+* [anzarabbas](https://github.com/anzarabbas)
+* [Kcmcveigh](https://github.com/kcmcveigh)
+* [maworthington](https://github.com/maworthington)
+
+
+**WillisDiarize v1.0 / WillisDiarize AWS v1.0**
+
+A new function was added for correcting speaker labeling errors during speaker separation. This function takes the JSON file of a transcript as input, passes it through an ensemble LLM model, and outputs the corrected JSON file. 
+
+WillisDiarize AWS performs an identical function as WillisDiarize; however, when running this function for diarization correction, the transcription will be transferred to the AWS server of Brooklyn Health for processing.
+
+This function is outlined in more detail in [Efstathiadis et al., 2024](https://arxiv.org/pdf/2406.04927). 
+
+
+**Speech Transcription with AWS v1.2 / Speech Transcription with Whisper v1.2**
+
+Updated to add the option of implementing the WillisDiarize function to correct speaker labeling errors prior to creating the JSON output file. 
+
+
+**Speech characteristics v3.1**
+
+Added functionality to only compute sets of speech coherence variables if desired, to avoid unnecessary computational burden, using the option parameter.
+
+
+**Vocal acoustics v2.1**
+
+Updated to include the option to calculate framewise summary statistics only for voiced segments longer than 100ms. 
+
+
+**Video preprocessing v1.0**
+
+This new function adds preprocessing capabilities for video files with more than one speaker. For contexts such as video calls and recordings of clinic visits, this function detects unique faces and outputs data separately for each detected person. 
+
+
+**General updates**
+
+Updated Pyannote from 3.0.0 to 3.1.1 to match WhisperX dependencies.
 
 
 ### OpenWillis v2.1
