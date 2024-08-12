@@ -133,34 +133,34 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 ### 3 – Inputs
 
 
-#### 3.1 – audio_path
+#### 3.1 – `audio_path`
 
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>str
+   <td>String
    </td>
   </tr>
   <tr>
    <td>Description
    </td>
-   <td>path to audio file; can only support .wav files
+   <td>Path to audio file; can only support .wav files
    </td>
   </tr>
 </table>
 
 
 
-#### 3.2 – voiced_segments
+#### 3.2 – `voiced_segments`
 
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>bool
+   <td>Boolean
    </td>
   </tr>
   <tr>
@@ -173,14 +173,14 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 
 
 
-#### 3.3 – option
+#### 3.3 – `option`
 
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>str
+   <td>String
    </td>
   </tr>
   <tr>
@@ -228,7 +228,7 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 ### 4 – Outputs
 
 
-#### 4.1 – framewise
+#### 4.1 – `framewise`
 
 
 <table>
