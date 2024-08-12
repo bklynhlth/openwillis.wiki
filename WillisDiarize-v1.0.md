@@ -102,7 +102,7 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 ### 3 - Inputs 
 
-#### 3.1 - transcript_json
+#### 3.1 - `transcript_json`
 
 <table>
   <tr>
@@ -119,7 +119,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   </tr>
 </table>
 
-#### 3.2 - model_name
+#### 3.2 - `model_name`
 
 <table>
   <tr>
@@ -136,7 +136,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   </tr>
 </table>
 
-#### 3.3 - huggingface_token
+#### 3.3 - `huggingface_token`
 
 <table>
   <tr>
@@ -153,7 +153,7 @@ Speaker identification is done by comparing the transcribed text with expected r
   </tr>
 </table>
 
-#### 3.4 - context
+#### 3.4 - `context`
 
 <table>
   <tr>
@@ -178,7 +178,7 @@ Speaker identification is done by comparing the transcribed text with expected r
 
 ### 4 - Outputs
 
-#### 4.1 - transcript_json_corrected
+#### 4.1 - `transcript_json_corrected`
 
 <table>
   <tr>
