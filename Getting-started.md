@@ -51,7 +51,7 @@ sudo yum install alsa-lib-devel -y
 ```
 
 
-If you wish to use the WhisperX model for speech transcription, you must install it. This model has higher accuracy but requires greater computational power and takes longer to run. For installation instructions, see the [WhisperX documentation](https://github.com/m-bain/whisperX#setup-%EF%B8%8F).
+If you wish to use the WhisperX model for speech transcription, you must install it. This model requires considerable computational power and takes longer to run. For installation instructions, see [WhisperX documentation](https://github.com/m-bain/whisperX#setup-%EF%B8%8F).
 
 If you run into any problems, check the [Issues](https://github.com/bklynhlth/openwillis/issues) tab and create a new issue if you don’t find a solution.
 
@@ -60,14 +60,13 @@ Once you’ve successfully installed OpenWillis, you can use it from your python
 
 ### 2.1 - Setting up SageMaker endpoint for WillisDiarize AWS
 
-In case you are planning to use the WillisDiarize AWS function to correct speaker diarization, there are a few additional steps required to set up a SageMaker endpoint/model and access it from that function.
+If you are using WillisDiarize AWS, you will need to set up a SageMaker endpoint.
 
-To deploy it, follow these instructions:
-
+To do this, follow these instructions:
 
 
 1. Create a SageMaker instance/notebook.
-2. Inside the notebook, ensure you have the latest versions of the sagemaker and boto3 libraries installed. 
+2. Inside the notebook, ensure you have the latest versions of the SageMaker and boto3 libraries installed. 
 ```
 [Python]
 
@@ -78,10 +77,11 @@ To deploy it, follow these instructions:
 4. Request access for desired model at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). Options are:
     1. bklynhlth/WillisDiarize-v1
     2. bklynhlth/WillisDiarize-v1-quantized
-5. Run the deploy on SageMaker code found on HuggingFace model page (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token and you can change the instance type if you want to ‘ml.g5.xlarge’.
-6. After the code is run, make sure the model is deployed by going on the AWS dashboard to _Amazon SageMaker > Inference > Endpoints_. There you should see the endpoint created with a ‘Running’ status.
-7. You can now use that endpoint name as input to the `diarization_correction_aws` function!
-8. After you are done using the model, make sure you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model run: 
+5. Deploy the model as an endpoint on AWS SageMaker using the 'Deploy on Amazon SageMaker' code available on the model’s page  (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token. It is recommended you change the instance type to ‘ml.g5.xlarge’.
+6. ]To check if the model was deployed, go to Amazon Sagemaker > Inference > Endpoints. If the model was successfully deployed, you should see the endpoint you just created with status, ‘Running’.
+7. You can now use the endpoint’s name as the required input to the `WillisDiarize AWS` function.
+8. Once you are done using the model, we recommend you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model, run:
+
 ```
 [Python]
 
