@@ -67,7 +67,12 @@ To deploy it, follow these instructions:
 
 
 1. Create a SageMaker instance/notebook.
-2. Inside the notebook, ensure you have the latest versions of the sagemaker and boto3 libraries installed. \
+2. Inside the notebook, ensure you have the latest versions of the sagemaker and boto3 libraries installed. 
+```
+[Python]
+
+%pip install -U sagemaker boto3
+```
 
 3. Get your HuggingFace access token following this [tutorial](https://huggingface.co/docs/hub/en/security-tokens)
 4. Request access for desired model at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). Options are:
@@ -76,10 +81,14 @@ To deploy it, follow these instructions:
 5. Run the deploy on SageMaker code found on HuggingFace model page (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token and you can change the instance type if you want to ‘ml.g5.xlarge’.
 6. After the code is run, make sure the model is deployed by going on the AWS dashboard to _Amazon SageMaker > Inference > Endpoints_. There you should see the endpoint created with a ‘Running’ status.
 7. You can now use that endpoint name as input to the `diarization_correction_aws` function!
-8. After you are done using the model, make sure you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model run: \
+8. After you are done using the model, make sure you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model run: 
+```
+[Python]
 
+predictor.delete_model()
+predictor.delete_endpoint()
+```
 
-     \
 Alternatively you can delete it from the AWS dashboard in the _Endpoints _page.
 
 
@@ -91,6 +100,7 @@ Below is an example use of the `facial_expressivity` function to calculate expre
 
 ```
 import openwillis as ow
+
 framewise_loc, framewise_disp, summary = ow.facial_expressivity('data/video.mp4', 'data/baseline.mp4')
 ```
 
