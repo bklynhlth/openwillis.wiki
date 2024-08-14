@@ -325,8 +325,8 @@ video_path = ‘example.mp4’
 import openwillis as ow
 bb_dict, facedata_df = ow.preprocess_video_for_faces(video_path)
 
-bounding_box_list_1=bb_dict[0]#gets bounding box info for first face
-bounding_box_list_2=bb_dict[1]#gets bounding box info for second face
+bounding_box_list_1 = bb_dict[0] # gets bounding box info for first face
+bounding_box_list_2 = bb_dict[1] # gets bounding box info for second face
 
 # crop video based on the bounding box info and save
 save_path_face_1 = ‘example_face_video_1.mp4’
