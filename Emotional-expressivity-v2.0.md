@@ -1,29 +1,3 @@
-<!-- Output copied to clipboard! -->
-
-<!-----
-
-Yay, no errors, warnings, or alerts!
-
-Conversion time: 1.293 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Tue Sep 26 2023 09:20:18 GMT-0700 (PDT)
-* Source doc: Emotional expressivity v2.0 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -50,7 +24,7 @@ Conversion notes:
 ---
 
 
-### 1 – Use
+### 1 – Syntax
 
 
 ```
