@@ -36,7 +36,7 @@ Updated to include the option to calculate framewise summary statistics only for
 
 **Video preprocessing for faces v1.0**
 
-This new function adds preprocessing capabilities for video files containing the face of more than one individual. For contexts such as video calls and recordings of clinic visits, this function detects unique faces; the output can be used to apply the `facial_expressivity` and `emotional_expressivity` functions to a unique face in a video
+This new function adds preprocessing capabilities for video files containing the face of more than one individual. For contexts such as video calls and recordings of clinic visits, this function detects unique faces; the output can be used to apply the `facial_expressivity` and `emotional_expressivity` functions to a unique face in a video.
 
 **Video cropping v1.0**
 
