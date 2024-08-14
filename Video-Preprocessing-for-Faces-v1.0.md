@@ -25,7 +25,7 @@
 
 
 
-### 1 – Syntax
+## 1 – Syntax
 
 
 ```
@@ -38,7 +38,7 @@ bb_dict, facedata_df = preprocess_video_for_faces(video_path = ‘’, n_people 
 ---
 
 
-### 2 - Methods 
+## 2 - Methods 
 
 This function preprocesses a video containing multiple faces, outputs separate videos for each face, and outputs additional information about each face.
 
@@ -93,9 +93,9 @@ ow.create_cropped_video(
 
 
 
-### 3 - Inputs 
+## 3 - Inputs 
 
-#### 3.1 - `video_path`
+### 3.1 - `video_path`
 <table>
   <tr>
    <td>Type
@@ -111,7 +111,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.2 - `n_people`
+### 3.2 - `n_people`
 
 <table>
   <tr>
@@ -128,7 +128,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.3 - `capture_n_frames_per_second`
+### 3.3 - `capture_n_frames_per_second`
 
 <table>
   <tr>
@@ -145,7 +145,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.4 - `model_name`
+### 3.4 - `model_name`
 
 <table>
   <tr>
@@ -162,7 +162,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.5 - `detector_backend`
+### 3.5 - `detector_backend`
 
 <table>
   <tr>
@@ -179,7 +179,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.6 - `face_threshold`
+### 3.6 - `face_threshold`
 
 <table>
   <tr>
@@ -196,7 +196,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.7 - `min_sec_face_present`
+### 3.7 - `min_sec_face_present`
 
 <table>
   <tr>
@@ -213,7 +213,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 3.8 - `min_sec_face_present`
+### 3.8 - `min_sec_face_present`
 
 <table>
   <tr>
@@ -234,9 +234,9 @@ ow.create_cropped_video(
 
 
 
-### 4 - Outputs
+## 4 - Outputs
 
-#### 4.1 - `cropped_video_dict`
+### 4.1 - `cropped_video_dict`
 
 <table>
   <tr>
@@ -253,7 +253,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 4.2 - `fps`
+### 4.2 - `fps`
 
 <table>
   <tr>
@@ -270,7 +270,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 4.3 - `bb_dict`
+### 4.3 - `bb_dict`
 
 <table>
   <tr>
@@ -287,7 +287,7 @@ ow.create_cropped_video(
   </tr>
 </table>
 
-#### 4.4 - `facedata_df`
+### 4.4 - `facedata_df`
 
 <table>
   <tr>
@@ -318,7 +318,7 @@ face | face_embedding | bb_x | bb_y | bb_w | bb_h | confidence | frame_idx | clu
 
 
 
-### 5 - Example use 
+## 5 - Example use 
 
 ```
 video_path = ‘example.mp4’
@@ -348,7 +348,7 @@ ow.create_cropped_video(
 ---
 
 
-### 6 - Dependencies
+## 6 - Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
