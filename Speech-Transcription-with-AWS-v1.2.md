@@ -1,27 +1,3 @@
-<!-----
-
-
-
-Conversion time: 1.108 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β35
-* Thu Mar 21 2024 10:03:43 GMT-0700 (PDT)
-* Source doc: Speech transcription with AWS v1.1 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -54,7 +30,7 @@ Conversion notes:
 ```
 import openwillis as ow
 
-transcript_json, transcript_text, willisdiarize_status = ow.speech_transcription_aws(s3_uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '', willisdiarize_endpoint = ‘’, willisdiarize_parallel = ‘’)
+transcript_json, transcript_text, willisdiarize_status = ow.speech_transcription_aws(s3uri = '', language = '', region = '', job_name = '', access_key = '', secret_key = '', speaker_labels = '', max_speakers = '', context = '', willisdiarize_endpoint = '', willisdiarize_parallel = '')
 ```
 
 
@@ -75,8 +51,7 @@ The user will need to specify the AWS region as well as a job name. The job name
 Most importantly, the user will need to provide their AWS access key and secret key to be able to successfully call the function. The only exception to this is if the user is running the function from within an EC2 instance that by default has Amazon Transcribe access.
 
 
-
-#### 2.2.1 – Transcription only
+### 2.1 – Transcription only
 
 In case of a straightforward transcription, the function simply passes the source audio through the Amazon Transcribe API.
 
@@ -85,8 +60,7 @@ In `transcript_json`, a word-by-word transcript is saved as a JSON.
 In `transcript_text`, a string of the entire transcript, including punctuation, is saved.
 
 
-
-#### 2.2.2 – Transcription + Speaker labeling
+### 2.2 – Transcription + Speaker labeling
 
 When the source audio contains multiple speakers, the user may specify `speaker_labels = 'True'` to enable speaker labeling in the output JSON. The default value here is set to `'False'`.
 
@@ -97,8 +71,16 @@ If the number of speakers in the source audio is known to the user, they may spe
 As is to be expected, speaker labeling is not 100% accurate.
 
 
+### 2.3 – Transcription + Speaker labeling + Speaker Diarization Correction
 
-#### 2.2.3 – Transcription + Speaker labeling + Speaker identification
+For speaker diarization correction this function assumes that you have already deployed the WillisDiarize model as a SageMaker endpoint. To deploy the SageMaker endpoint, follow the instructions found at the [Getting started page](https://github.com/bklynhlth/openwillis/wiki/Getting-started).
+
+If `willisdiarize_endpoint` is set to an active SageMaker endpoint, WillisDiarize AWS v1.0 will also be used to correct speaker labeling across the json transcription output using a SageMaker endpoint. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024).
+
+By default the `willisdiarize_parallel` parameter is set to 1 (which indicates parallel processing is in place), but it can be set to 0 to disable that and process the segments iteratively.
+
+
+### 2.4 – Transcription + Speaker labeling + Speaker Diarization Correction + Speaker identification
 
 If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `context` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
 
@@ -120,16 +102,6 @@ Currently supported contexts are the following clinical scales:
 * CAINS conducted in accordance with CAINS (v1.0), for which `context = 'cains'`.
 
 Speaker identification is done by comparing the transcribed text with expected rater prompts from the clinical scale. This comparison is done using a pre-trained multilingual [sentence transformer](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) model, which works by mapping different sentences to the pre-trained embedding space, based on their underlying meaning. The embeddings are compared using cosine similarity. The closer the embeddings are in similarity, the more similar they are in meaning. The speaker whose audio more closely matches the expected rater prompts is labeled as the `clinician`, while the other speaker is labeled as the `participant`. This comparison is done in a manner that is agnostic of the language the speech is in.
-
-
-
-#### 2.2.4 – Transcription + Speaker labeling + Speaker Diarization Correction (+ Speaker identification)
-
-Note: When running this function for diarization correction, the transcription will be transferred to AWS server of Brooklyn Health for processing.
-
-If `willisdiarize_endpoint` is set to an active SageMaker endpoint, WillisDiarize AWS v1.0 will also be used to correct speaker labeling across the json transcription output using a SageMaker endpoint. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024).
-
-By default the `willisdiarize_parallel` parameter is set to 1 (which indicates parallel processing is in place), but it can be set to 0 to disable that and process the segments iteratively.
 
 ---
 
