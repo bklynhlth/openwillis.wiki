@@ -58,7 +58,8 @@ Once filtered, the function up-samples facial information from `capture_n_frames
 
 Once the videos for each of the `n_people` faces are cropped the function returns the following:
 
-* `bb_dict`: a dictionary with keys zero index to n_people-1 ints, where values are a list of dicts of length number of frames in the video, if the face corresponding to the key is present in a given frame the dict contains bounding box information, if not it is empty
+* `bb_dict`: a dictionary where each key is the number (starting with zero) corresponding to the unique faces identified in the video. The number of total faces is determined by the `n_people` parameter. The values for each key is a list of dictionaries, with one dictionary for each frame of the video. If the face corresponding to the key is present in a given frame, the dictionary contains bounding box information (i.e. where the face is on the screen), otherwise the dictionary is empty.
+
 * `facedata_df`: a dataframe with information about faces described above.
 
 Users are then able to create a cropped version of their original video to contain only frames of a specific individual. Openwillis has a helper function to do this called `create_cropped_video` which works in the following manner:
