@@ -1,27 +1,3 @@
-<!-----
-
-
-
-Conversion time: 1.82 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β36
-* Wed May 29 2024 11:36:23 GMT-0700 (PDT)
-* Source doc: Speech transcription with Whisper v1.1 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -84,7 +60,7 @@ Whisper can support several languages/dialects, namely Afrikaans, Arabic, Armeni
 If no language is specified, Whisper will automatically detect the language and process it as such. However, language classification accuracy may vary depending on the language and its similarity to other languages. We recommend always specifying the language, if known.
 
 
-#### 2.2.1 – Transcription only
+### 2.1 – Transcription only
 
 In case of a straightforward transcription, the function simply passes the source audio through Whisper.
 
@@ -93,7 +69,7 @@ In `transcript_json`, a word-by-word and phrase-by-phrase transcript is saved as
 In `transcript_text`, a string of the entire transcript, including punctuation, is saved.
 
 
-#### 2.2.2 – Transcription + Speaker labeling
+### 2.2 – Transcription + Speaker labeling
 
 When the source audio contains multiple speakers, the function will automatically label each speaker in the output JSON as `speaker0`, `speaker1`, `speaker2`, and so on at both the word and the phrase level.
 
@@ -104,7 +80,14 @@ As is to be expected, speaker labeling is not 100% accurate.
 For phrases that are labeled as one speaker but contain words labeled for more than one speaker, each word’s speaker label will be reassigned to the phrase-level identification if it does not match the phrase’s speaker label.
 
 
-#### 2.2.3 – Transcription + Speaker labeling + Speaker identification
+### 2.3 – Transcription + Speaker labeling + Speaker Diarization Correction
+
+If `willisdiarize` is set to specify a HuggingFace model, WillisDiarize v1.0 will also be used to correct speaker labeling across the JSON transcription output by downloading the model from HuggingFace and hosting it on the local machine. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024).
+
+Options can be found at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). To use this function, request model access specifically for the model you are looking to use. In this version it is supported only on devices with a CUDA-enabled GPU.
+
+
+### 2.4 – Transcription + Speaker labeling + Speaker Diarization Correction + Speaker identification
 
 If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `context` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
 
@@ -126,13 +109,6 @@ Currently supported contexts are the following clinical scales:
 * CAINS conducted in accordance with CAINS (v1.0), for which `context = 'cains'`.
 
 Speaker identification is done by comparing the transcribed text with expected rater prompts from the clinical scale. This comparison is done using a pre-trained multilingual [sentence transformer](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) model, which works by mapping different sentences to the pre-trained embedding space, based on their underlying meaning. The embeddings are compared using cosine similarity. The closer the embeddings are in similarity, the more similar they are in meaning. The speaker whose audio more closely matches the expected rater prompts is labeled as the `clinician`, while the other speaker is labeled as the `participant`. This comparison is done in a manner that is agnostic of the language the speech is in.
-
-
-#### 2.2.4 – Transcription + Speaker labeling + Speaker Diarization Correction (+ Speaker identification)
-
-If `willisdiarize` is set to a HuggingFace model, WillisDiarize v1.0 will also be used to correct speaker labeling across the json transcription output by downloading the model from HuggingFace. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024).
-
-Options can be found at https://huggingface.co/bklynhlth. To use this function, request model access specifically for the model you are looking to use.
 
 ---
 
