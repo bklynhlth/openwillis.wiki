@@ -1,27 +1,3 @@
-<!-----
-
-
-
-Conversion time: 1.57 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β35
-* Mon Feb 05 2024 13:59:09 GMT-0800 (PST)
-* Source doc: GPS Analysis v1.0 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -48,7 +24,7 @@ Conversion notes:
 ---
 
 
-### 1 – Syntax
+## 1 – Syntax
 
 
 ```
@@ -60,7 +36,7 @@ hourly, daily, summary = ow.gps_analysis(data_path = '', timezone = 'US/Eastern'
 ---
 
 
-### 2 – Methods
+## 2 – Methods
 
 This function is used for summarizing geolocation information. It requires two inputs. The first is a CSV file containing four columns: timestamps, latitude, longitude, and the accuracy of GPS measurement from the source device. The second is the timezone the data was collected in.
 
@@ -84,7 +60,7 @@ The final output will include summary statistics for each hour or day respective
 * `home_mean_dist`, which indicates the average distance the person was from home
 
 
-#### 2.1 – Hourly measures
+### 2.1 – Hourly measures
 
 The function’s first output is an hourly level summary. This includes:
 
@@ -98,7 +74,7 @@ The function’s first output is an hourly level summary. This includes:
 * `home_mean_dist`, which indicates the average distance the person was from home.
 
 
-#### 2.2 – Daily measures
+### 2.2 – Daily measures
 
 The function’s second output is a daily level summary. This includes:
 
@@ -114,7 +90,7 @@ The function’s second output is a daily level summary. This includes:
 * `home_mean_dist`, which indicates the average distance the person was from home.
 
 
-#### 2.3 – Summary
+### 2.3 – Summary
 
 The `summary` dataframe compiles file-level information. It mostly includes the mean and standard deviation of the daily measures.
 
@@ -153,10 +129,10 @@ std of `home_mean_dist` from the daily summary statistics
 ---
 
 
-### 3 – Inputs
+## 3 – Inputs
 
 
-#### 3.1 – `data_path`
+### 3.1 – `data_path`
 
 
 <table>
@@ -176,7 +152,7 @@ std of `home_mean_dist` from the daily summary statistics
 
 
 
-#### 3.2 – `timezone`
+### 3.2 – `timezone`
 
 
 <table>
@@ -199,10 +175,10 @@ std of `home_mean_dist` from the daily summary statistics
 ---
 
 
-### 4 – Outputs
+## 4 – Outputs
 
 
-#### 4.1 – `hourly`
+### 4.1 – `hourly`
 
 
 <table>
@@ -279,7 +255,7 @@ The data frame is the transpose of the table below:
  
 
 
-#### 4.1 – `daily`
+### 4.1 – `daily`
 
 
 <table>
@@ -366,7 +342,7 @@ The data frame is the transpose of the table below:
 
 
 
-#### 4.1 – `summary`
+### 4.1 – `summary`
 
 
 <table>
@@ -480,7 +456,7 @@ The data frame is the transpose of the table below:
 ---
 
 
-### 5 – Example use
+## 5 – Example use
 
 
 ```
@@ -563,7 +539,7 @@ daily.head(x)
 ---
 
 
-### 6 – Dependencies
+## 6 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
