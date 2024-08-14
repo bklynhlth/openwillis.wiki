@@ -24,7 +24,7 @@
 ---
 
 
-### 1 – Syntax
+## 1 – Syntax
 
 
 ```
@@ -38,12 +38,12 @@ framewise_loc, framewise_disp, summary = ow.facial_expressivity(filepath = 'vide
 ---
 
 
-### 2 – Methods
+## 2 – Methods
 
 Using framewise displacement in facial landmark coordinates to quantify facial expressivity
 
 
-#### Methods without a `baseline` input: 
+### Methods without a `baseline` input: 
 
 
 
@@ -59,7 +59,7 @@ Using framewise displacement in facial landmark coordinates to quantify facial e
 4. Summary statistics for `framewise_disp` are saved in the `summary` output. This includes the mean displacement over the course of the video in all composite variables i.e. the list above.
 
 
-#### Methods with a `baseline` input:
+### Methods with a `baseline` input:
 
 For more information on using a `baseline` input, see the [Research Guidelines](https://github.com/bklynhlth/openwillis/wiki/3.-Research-guidelines) on the [Github Wiki](https://github.com/bklynhlth/openwillis/wiki).
 
@@ -87,10 +87,10 @@ These additional measures are also summarized in the <code>summary<strong> </str
 ---
 
 
-### 3 – Inputs
+## 3 – Inputs
 
 
-#### 3.1 – `filepath`
+### 3.1 – `filepath`
 
  
 
@@ -112,7 +112,7 @@ These additional measures are also summarized in the <code>summary<strong> </str
 
 
 
-#### 3.2 – `baseline_filepath`
+### 3.2 – `baseline_filepath`
 
 
 <table>
@@ -135,10 +135,10 @@ These additional measures are also summarized in the <code>summary<strong> </str
 ---
 
 
-### 4 – Outputs 
+## 4 – Outputs 
 
 
-#### 4.1 – `framewise_loc`
+### 4.1 – `framewise_loc`
 
 
 <table>
@@ -237,7 +237,7 @@ What the data frame looks like:
 
 
 
-#### 4.2 – `framewise_disp`
+### 4.2 – `framewise_disp`
 
 
 <table>
@@ -352,7 +352,7 @@ What the data frame looks like:
 
 
 
-#### 4.3 – `summary`
+### 4.3 – `summary`
 
 
 <table>
@@ -434,7 +434,7 @@ What the dataframe output looks like:
 ---
 
 
-### 5 – Example use
+## 5 – Example use
 
 Here, we use the facial expressivity function to process sample data included in the repository.
 
@@ -517,7 +517,7 @@ framewise_loc.head(2)
 ---
 
 
-### 6 – Dependencies
+## 6 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
