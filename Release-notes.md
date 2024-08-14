@@ -7,24 +7,25 @@ Version 2.2 introduces new capabilities to improve speaker labeling during speak
 If you have feedback or questions, please bring it up in the Discussion tab. 
 
 **Contributors**
+
+
+
 * [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
 * [vjbytes102](https://github.com/vjbytes102)
-* [anzarabbas](https://github.com/anzarabbas)
 * [Kcmcveigh](https://github.com/kcmcveigh)
 * [maworthington](https://github.com/maworthington)
 
-
 **WillisDiarize v1.0**
 
-A new function was added for correcting speaker labeling errors during speaker separation. This function takes the JSON file of a transcript as input, passes it through an ensemble LLM model, and outputs the corrected JSON file. 
+A new function was added for correcting speaker labeling errors after speech transcription. This function takes the JSON file of a transcript as input, passes it through an ensemble LLM model, and outputs the corrected JSON file. 
 
 **WillisDiarize AWS v1.0**
 
-WillisDiarize AWS performs an identical function as WillisDiarize; however, is best suited for users that are operating within their own EC2 instance. This function assumes the user has already deployed the WillisDiarize model as a SageMaker endpoint. 
+WillisDiarize AWS performs the same task as the previous function. However, it is best suited for users that are operating within their own EC2 instance. This function assumes the user has already deployed the WillisDiarize model as a SageMaker endpoint (see [Getting Started](https://github.com/bklynhlth/openwillis/wiki/Getting-started) page for instructions). 
 
 **Speech transcription with AWS v1.2 / Speech transcription with Whisper v1.2**
 
-Updated to add the option of implementing the WillisDiarize function to correct speaker labeling errors prior to creating the JSON output file. 
+Updated to add the option of implementing the WillisDiarize functions to correct speaker labeling errors prior to creating the JSON output file. 
 
 **Speech characteristics v3.1**
 
@@ -36,7 +37,7 @@ Updated to include the option to calculate framewise summary statistics only for
 
 **Video preprocessing for faces v1.0**
 
-This new function adds preprocessing capabilities for video files containing the face of more than one individual. For contexts such as video calls and recordings of clinic visits, this function detects unique faces; the output can be used to apply the `facial_expressivity` and `emotional_expressivity` functions to a unique face in a video.
+This function adds preprocessing capabilities for video files containing the face of more than one individual. For contexts such as video calls and recordings of clinic visits, this function detects unique faces; the output can be used to apply the `facial_expressivity` and `emotional_expressivity` functionings to a unique face in a video
 
 **Video cropping v1.0**
 
