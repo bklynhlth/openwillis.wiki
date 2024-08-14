@@ -89,7 +89,7 @@ predictor.delete_model()
 predictor.delete_endpoint()
 ```
 
-Alternatively you can delete it from the AWS dashboard in the _Endpoints _page.
+Alternatively you can delete it from the AWS dashboard in the _Endpoints_ page.
 
 
 
