@@ -353,7 +353,7 @@ framewise.head(2)
    </td>
    <td>loudness
    </td>
-   <td>...
+   <td>hnr
    </td>
    <td>form1freq
    </td>
