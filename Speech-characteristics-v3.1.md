@@ -1,32 +1,3 @@
-<!-----
-
-You have some errors, warnings, or alerts. If you are using reckless mode, turn it off to see inline alerts.
-* ERRORs: 0
-* WARNINGs: 1
-* ALERTS: 6
-
-Conversion time: 2.093 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β35
-* Tue Mar 19 2024 08:29:44 GMT-0700 (PDT)
-* Source doc: Speech characteristics v3.0 methods 
-* Tables are currently converted to HTML tables.
-
-WARNING:
-You have some equations: look for ">>>>>  gd2md-html alert:  equation..." in output.
-
------>
-
 <table>
   <tr>
    <td>Date completed
@@ -53,7 +24,7 @@ You have some equations: look for ">>>>>  gd2md-html alert:  equation..." in out
 ---
 
 
-### 1 – Use
+## 1 – Syntax
 
 
 ```
@@ -67,7 +38,7 @@ words, turns, summary = ow.speech_characteristics(json_conf = ‘’, language =
 ---
 
 
-### 2 – Methods
+## 2 – Methods
 
 This function measures speech characteristics from a transcript of an individual’s speech. The transcript inputted is the JSON output from any OpenWillis speech transcription function (Vosk, Whisper, or AWS).
 
@@ -83,7 +54,7 @@ The option parameter is set by default to `'simple'`, where it calculates most o
 
 
 
-#### 2.1 – Per-word measures
+### 2.1 – Per-word measures
 
 The function’s first output is a `words` dataframe, which contains a row for each word and measures specific to that word. This includes:
 
@@ -108,7 +79,7 @@ Individual word timestamps in the input JSON are used to calculate pause lengths
     * LLM measure of word-to-word variability at k inter-word distances (for k from 2 to 10), indicating semantic similarity between each word and the next following word at k inter-word distance (Parola et al., 2023). (`word_coherence_variability_k` for k from 2 to 10)
 
 
-#### 2.2 – Per-turn measures
+### 2.2 – Per-turn measures
 
 When a `speaker_label` is specified, per-turn measures will be populated.
 
@@ -177,7 +148,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 This is set to `True` if pre-turn pause is negative or zero (indicative of an interruption) and otherwise, it is set to `False`. This variable is used in the `summary` output to calculate `num_interrupts`.
 
 
-#### 2.3 – Summary
+### 2.3 – Summary
 
 The `summary` dataframe compiles file-level information. In the case of a single speaker, these measures are calculated by compiling information from the per-word measures output. In the case of multiple speakers, these are calculated by compiling information from the per-turn measures output. Note phrase related measures work for other languages, but are better suited for English.
 
@@ -294,10 +265,10 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 ---
 
 
-### 3 – Inputs
+## 3 – Inputs
 
 
-#### 3.1 – `json_conf`
+### 3.1 – `json_conf`
 
 
 <table>
@@ -317,7 +288,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 3.2 – `language`
+### 3.2 – `language`
 
 
 <table>
@@ -337,7 +308,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 3.3 – `speaker_label`
+### 3.3 – `speaker_label`
 
 
 <table>
@@ -357,7 +328,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 3.4 – `min_turn_length`
+### 3.4 – `min_turn_length`
 
 
 <table>
@@ -377,7 +348,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 3.5 – `option`
+### 3.5 – `option`
 
 
 <table>
@@ -420,10 +391,10 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 ---
 
 
-### 4 – Outputs
+## 4 – Outputs
 
 
-#### 4.1 – `words`
+### 4.1 – `words`
 
 
 <table>
@@ -443,7 +414,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 4.2 – `turns`
+### 4.2 – `turns`
 
 
 <table>
@@ -463,7 +434,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 
 
 
-#### 4.3 – `summary`
+### 4.3 – `summary`
 
 
 <table>
@@ -486,7 +457,7 @@ where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model prob
 ---
 
 
-### 5 – Dependencies
+## 5 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
@@ -544,7 +515,7 @@ Below are dependencies specific to calculation of this measure.
 
 
 
-### 6 – References
+## 6 – References
 
 Andreasen, N., & Pfohl, B. (1976). Linguistic Analysis of Speech in Affective Disorders. _Archives of General Psychiatry_, _33_(11), 1361. https://doi.org/10.1001/archpsyc.1976.01770110089009
 
