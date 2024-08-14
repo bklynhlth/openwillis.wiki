@@ -78,7 +78,7 @@ To do this, follow these instructions:
     1. bklynhlth/WillisDiarize-v1
     2. bklynhlth/WillisDiarize-v1-quantized
 5. Deploy the model as an endpoint on AWS SageMaker using the 'Deploy on Amazon SageMaker' code available on the model’s page  (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token. It is recommended you change the instance type to ‘ml.g5.xlarge’.
-6. ]To check if the model was deployed, go to Amazon Sagemaker > Inference > Endpoints. If the model was successfully deployed, you should see the endpoint you just created with status, ‘Running’.
+6. To check if the model was deployed, go to Amazon Sagemaker > Inference > Endpoints. If the model was successfully deployed, you should see the endpoint you just created with status, ‘Running’.
 7. You can now use the endpoint’s name as the required input to the `WillisDiarize AWS` function.
 8. Once you are done using the model, we recommend you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model, run:
 
