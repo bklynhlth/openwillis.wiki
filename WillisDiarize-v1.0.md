@@ -25,7 +25,7 @@
 
 
 
-### 1 – Use
+## 1 – Syntax
 
 
 ```
@@ -39,14 +39,14 @@ transcript_json_corrected = ow.diarization_correction(transcript_json = '', mode
 ---
 
 
-### 2 - Methods 
+## 2 - Methods 
 
 This function allows use of the speaker diarization correction model reported in [Efstathiadis et al. (2024)](https://arxiv.org/abs/2406.04927). In this version it is supported only on devices with a CUDA-enabled GPU.
 
 To use this function request model access at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). and specifically for the model you are looking to use. We have made publicly available the weights of the ensemble model from Efstathiadis et al. 2024 and its quantized version using GPTQ. The function then downloads the weights of the model selected and hosts it on the local machine. It then uses that hosted model to correct diarization of the transcription JSON input.
 
 
-#### 2.1 - Speaker Diarization Correction
+### 2.1 - Speaker Diarization Correction
 
 This function corrects speaker labeling across json transcription output from WhisperX or AWS transcribe. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024). The function extracts words and speaker labels from the transcription JSON, segments it into smaller transcription-prompts, passes each segment through the LLM, recombines the outputs of the LLM and recreates the JSON by changing the necessary speaker labels in the same format as the input.
 
@@ -57,9 +57,9 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 
 
 
-### 3 - Inputs 
+## 3 - Inputs 
 
-#### 3.1 - `transcript_json`
+### 3.1 - `transcript_json`
 
 <table>
   <tr>
@@ -76,7 +76,7 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-#### 3.2 - `model_name`
+### 3.2 - `model_name`
 
 <table>
   <tr>
@@ -101,7 +101,7 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 </table>
 
 
-#### 3.3 - `huggingface_token`
+### 3.3 - `huggingface_token`
 
 <table>
   <tr>
@@ -124,9 +124,9 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 
 
 
-### 4 - Outputs
+## 4 - Outputs
 
-#### 4.1 - `transcript_json_corrected`
+### 4.1 - `transcript_json_corrected`
 
 <table>
   <tr>
@@ -149,7 +149,7 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 
 
 
-### 5 - Dependencies
+## 5 - Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
@@ -187,7 +187,7 @@ Below are dependencies specific to calculation of this measure.
 
 
 
-### 6 - References
+## 6 - References
 
 
 Efstathiadis, G., Yadav, V., & Abbas, A. (2024). LLM-based speaker diarization correction: A generalizable approach. arXiv.org. https://arxiv.org/abs/2406.04927
