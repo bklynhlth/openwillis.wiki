@@ -1,27 +1,3 @@
-<!-----
-
-
-
-Conversion time: 1.419 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β35
-* Tue Mar 19 2024 08:24:18 GMT-0700 (PDT)
-* Source doc: Vocal acoustics v2.0 methods
-* Tables are currently converted to HTML tables.
------>
-
-
-
 <table>
   <tr>
    <td>Date completed
@@ -62,7 +38,7 @@ framewise, summary = ow.vocal_acoustics(audio_path = 'audio.wav', voiced_segment
 ---
 
 
-### 2 – Methods
+## 2 – Methods
 
 Calculating a list of vocal acoustic features from inputted audio (only .wav and .mp3 files supported)
 
@@ -118,7 +94,7 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
     * amplitude tremor cyclicality intensity product (ATrCIP)
     * amplitude tremor product sum (ATrPS)
     * amplitude contour harmonicity-to-noise ratio (ACoHNR).
-* Glotta features are also calculated and saved in the **summary** output (note they take a long time to compute). These include:
+* Glottal features are also calculated and saved in the **summary** output (note they take a long time to compute). These include:
     * Average of [Harmonic Richness Factor (HRF),](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and) ratio of the sum of the harmonics amplitude and the amplitude of the fundamental frequency
     * Variability of [Harmonic Richness Factor (HRF)](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and)
     * Average [Normalized Amplitude Quotient (NAQ)](https://pubmed.ncbi.nlm.nih.gov/12186049/#:~:text=Normalized%20amplitude%20quotient%20(NAQ)%20is,waveforms%20estimated%20by%20inverse%20filtering.) for consecutive glottal cycles-> ratio of the amplitude quotient and the duration of the glottal cycle
@@ -130,10 +106,10 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 ---
 
 
-### 3 – Inputs
+## 3 – Inputs
 
 
-#### 3.1 – `audio_path`
+### 3.1 – `audio_path`
 
 
 <table>
@@ -153,7 +129,7 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 
 
 
-#### 3.2 – `voiced_segments`
+### 3.2 – `voiced_segments`
 
 
 <table>
@@ -173,7 +149,7 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 
 
 
-#### 3.3 – `option`
+### 3.3 – `option`
 
 
 <table>
@@ -225,10 +201,10 @@ Calculating a list of vocal acoustic features from inputted audio (only .wav and
 ---
 
 
-### 4 – Outputs
+## 4 – Outputs
 
 
-#### 4.1 – `framewise`
+### 4.1 – `framewise`
 
 
 <table>
@@ -327,7 +303,7 @@ What the data frame looks like:
 
 
 
-#### 4.2 – summary
+### 4.2 – summary
 
 
 <table>
@@ -350,7 +326,7 @@ What the data frame looks like:
 ---
 
 
-### 5 – Example use
+## 5 – Example use
 
 Here, we use this function to process a sample audio file included in the repository.
 
@@ -377,7 +353,7 @@ framewise.head(2)
    </td>
    <td>loudness
    </td>
-   <td>hnr
+   <td>...
    </td>
    <td>form1freq
    </td>
@@ -431,7 +407,7 @@ framewise.head(2)
 ---
 
 
-### 6 – Dependencies
+## 6 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
@@ -489,7 +465,7 @@ Below are dependencies specific to calculation of this measure.
 
 
 
-### 7 – References
+## 7 – References
 
 Berardi, M. L., Brosch, K., Pfarr, J., Schneider, K., Sültmann, A., Thomas-Odenthal, F., Wroblewski, A., Usemann, P., Philipsen, A., Dannlowski, U., Nenadić, I., Kircher, T., Krug, A., Stein, F., & Dietrich, M. (2023). Relative importance of speech and voice features in the classification of schizophrenia and depression. Translational Psychiatry, 13(1). [https://doi.org/10.1038/s41398-023-02594-0](https://doi.org/10.1038/s41398-023-02594-0)
 
