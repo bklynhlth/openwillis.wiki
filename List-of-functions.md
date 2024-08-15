@@ -8,7 +8,7 @@ We’re continually adding functions; visit  the Discussions tab if you have sug
 **OpenWillis v2.2**
 
 * [Video Preprocessing for Faces v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Preprocessing-for-Faces-v1.0) *
-* [Video Cropping v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Cropping-v1.0) *
+* [Create Cropped Video v1.0](https://github.com/bklynhlth/openwillis/wiki/Create-cropped-video-v1.0) *
 * [Facial Expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
 * [Emotional Expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Emotional-expressivity-v2.0)
 * [Eye Blink Rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
