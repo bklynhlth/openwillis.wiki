@@ -39,27 +39,23 @@ transcript_json_corrected = ow.diarization_correction(transcript_json = '', mode
 ---
 
 
-## 2 - Methods 
+## 2 – Methods
 
-This function allows use of the speaker diarization correction model reported in [Efstathiadis et al. (2024)](https://arxiv.org/abs/2406.04927). In this version it is supported only on devices with a CUDA-enabled GPU.
+This function allows use of the speaker diarization correction model presented in [Efstathiadis et al. (2024)](https://arxiv.org/abs/2406.04927). As of right now, it can only be executed on devices with a CUDA-enabled GPU. We’re working on future versions that will utilize the chips some of the newer laptops are coming out with.
 
-To use this function request model access at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). and specifically for the model you are looking to use. We have made publicly available the weights of the ensemble model from Efstathiadis et al. 2024 and its quantized version using GPTQ. The function then downloads the weights of the model selected and hosts it on the local machine. It then uses that hosted model to correct diarization of the transcription JSON input.
+To use this function, you must first request access to the model at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). You currently have two models to choose from; we recommend the quantized version. The function will download the weights of the selected model and host it on your local machine. It will then use the hosted model to carry out the diarization correction as described in the manuscript referenced above.
 
-
-### 2.1 - Speaker Diarization Correction
-
-This function corrects speaker labeling across json transcription output from WhisperX or AWS transcribe. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024). The function extracts words and speaker labels from the transcription JSON, segments it into smaller transcription-prompts, passes each segment through the LLM, recombines the outputs of the LLM and recreates the JSON by changing the necessary speaker labels in the same format as the input.
-
-By default the `willisdiarize_parallel` parameter is set to 1 (which indicates parallel processing is in place), but it can be set to 0 to disable that and process the segments iteratively.
+JSON outputs from the Speech Transcription WhisperX and Speech Transcription AWS functions are supported. This function can also be called from within the Speech Transcription WhisperX function.
 
 
 ---
 
 
+## 3 – Inputs
 
-## 3 - Inputs 
 
-### 3.1 - `transcript_json`
+### 3.1 – `transcript_json`
+
 
 <table>
   <tr>
@@ -76,7 +72,10 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.2 - `model_name`
+
+
+### 3.2 – `model_name`
+
 
 <table>
   <tr>
@@ -91,9 +90,9 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
    <td>Which model to use from <a href="https://huggingface.co/bklynhlth">https://huggingface.co/bklynhlth</a> for diarization correction
 <ul>
 
-<li>bklynhlth/WillisDiarize-v1
+<li><code>bklynhlth/WillisDiarize-v1</code>
 
-<li>bklynhlth/WillisDiarize-v1-quantized
+<li><code>bklynhlth/WillisDiarize-v1-quantized</code>
 </li>
 </ul>
    </td>
@@ -101,7 +100,9 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 </table>
 
 
-### 3.3 - `huggingface_token`
+
+### 3.3 – `huggingface_token`
+
 
 <table>
   <tr>
@@ -123,10 +124,11 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 ---
 
 
+## 4 – Outputs
 
-## 4 - Outputs
 
-### 4.1 - `transcript_json_corrected`
+### 4.1 – `transcript_json_corrected`
+
 
 <table>
   <tr>
@@ -138,7 +140,7 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   <tr>
    <td>Description
    </td>
-   <td>Same format json as output from speech transcription function, but with modified speaker labels
+   <td>Same format json as output from speech transcription function, but improved speaker labeling
    </td>
   </tr>
 </table>
@@ -148,8 +150,7 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 ---
 
 
-
-## 5 - Dependencies
+## 5 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
@@ -164,15 +165,7 @@ Below are dependencies specific to calculation of this measure.
    </td>
   </tr>
   <tr>
-   <td><a href="https://github.com/UKPLab/sentence-transformers">sentence_transformers</a>
-   </td>
-   <td>Apache 2.0
-   </td>
-   <td>A pre-trained BERT-based sentence transformer model to compute the similarity between the speech for speaker identification.
-   </td>
-  </tr>
-  <tr>
-   <td><a href="https://huggingface.co/docs/transformers/en/index">transformers</a>
+   <td><a href="https://github.com/huggingface/transformers">Transformers</a>
    </td>
    <td>Apache 2.0
    </td>
@@ -186,8 +179,7 @@ Below are dependencies specific to calculation of this measure.
 ---
 
 
-
-## 6 - References
+## 6 – References
 
 
 Efstathiadis, G., Yadav, V., & Abbas, A. (2024). LLM-based speaker diarization correction: A generalizable approach. arXiv.org. https://arxiv.org/abs/2406.04927
