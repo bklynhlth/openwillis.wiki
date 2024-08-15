@@ -40,54 +40,30 @@ bb_dict, facedata_df = preprocess_video_for_faces(video_path = ‘’, n_people 
 
 ## 2 - Methods 
 
-This function preprocesses a video containing multiple faces, outputs separate videos for each face, and outputs additional information about each face.
+This function preprocesses a video containing multiple faces, outputs separate bounding boxes for each face, and additional information about each face.
 
-The function first detects faces using [deepface](https://github.com/serengil/deepface?tab=readme-ov-file)’s detection method. The default face detector used is ‘mtcnn’ with a face confidence threshold of .95 which finds a bounding box for each face.
+The function first detects faces using [deepface](https://github.com/serengil/deepface?tab=readme-ov-file)’s detection method. The default face detector used is ‘mtcnn’ with a face confidence threshold of .95.
 
-Researchers can select their preferred detector from the deepface library and the confidence threshold best suited to their needs. For clean, high quality videos where faces are easily distinguishable, such as online meetings, we recommend setting `detector_backend` to ‘mediapipe’ with a threshold of .5 to improve inference speeds. For more information on the various `detector_backend` options refer to deepface’s documentation [here](https://github.com/serengil/deepface?tab=readme-ov-file)
+Researchers can select their preferred detector from the deepface library and the confidence threshold best suited to their needs. For clean, high quality videos where faces are easily distinguishable, such as online meetings, we recommend setting `detector_backend` to ‘mediapipe’ with a `face_threshold` of .5 to improve inference speeds. For more information on the various `detector_backend` options, refer to deepface’s documentation [here](https://github.com/serengil/deepface?tab=readme-ov-file).
 
 Once the faces are detected, each face detected in the video is represented using a facial embedding model from the deepface library. Facenet is the default model, but this can be set to other facial embedding models available in deepface via the `model_name` parameter. 
 
-**Note:** by default, this function only samples 3 frames per second (set via the `capture_n_per_second`). Researchers can adjust this parameter for greater temporal resolution with longer run times. Depending on one’s video quality, size of the faces present, the degree of motion for each face and one's computing power, different sets of parameters may be desirable. To this effect we have included an `n_frames` parameter which sets a maximum number of frames sampled from a video so when experimenting with parameters researchers need not run through the entire video.  `n_frames` is set to infinity by default such that the entire video is processed. 
+**Note:** By default, this function only samples 3 frames per second (set via `capture_n_per_second`). Researchers can adjust this parameter for greater temporal resolution with longer run times. Depending on one’s video quality, size of the faces present, the degree of motion for each face and one's computing power, different sets of parameters may be desirable. To this effect we have included an `n_frames` parameter which sets a maximum number of frames sampled from a video so when experimenting with parameters researchers need not run through the entire video.  `n_frames` is set to infinity by default such that the entire video is processed. 
 
-The function then clusters faces into `n_people` groups. By default, `n_people` is set to 2, as we assume this function is used in a clinical interview or video call context. For each face, cluster information, the facial embedding, the frame it was observed in, and its bounding box information are all aggregated in a dataframe called `facedata_df`.
+The function then clusters faces into `n_people` groups. By default, `n_people` is set to 2, as we assume this function will be used in a clinical interview or video call context. For each face, cluster information, the facial embedding, the frame it was observed in, and its bounding box information are all aggregated in a dataframe called `facedata_df`.
 
 After clustering, the function filters each cluster of videos based on the `min_sec_face_present` parameter, excluding all periods of time in the video for which a face belonging to a specific cluster is present for less then `min_sec_face_present`. The default for `min_sec_face_present` is 3 seconds.
 
-Once filtered, the function up-samples facial information from `capture_n_frames_per_sec` to the original frames per second.
+Once filtered, the function up-samples facial information from `capture_n_frames_per_sec` to the original frames per second. 
 
 Once the videos for each of the `n_people` faces are cropped the function returns the following:
 
-* `bb_dict`: a dictionary where each key is the number (starting with zero) corresponding to the unique faces identified in the video. The number of total faces is determined by the `n_people` parameter. The values for each key is a list of dictionaries, with one dictionary for each frame of the video. If the face corresponding to the key is present in a given frame, the dictionary contains bounding box information (i.e. where the face is on the screen), otherwise the dictionary is empty.
 
+
+* `bb_dict` : a dictionary where each key is the number (starting with zero) corresponding to the unique faces identified in the video. The number of total faces is determined by the `n_people` parameter. The values for each key is a list of dictionaries, with one dictionary for each frame of the video. If the face corresponding to the key is present in a given frame, the dictionary contains bounding box information (i.e. where the face is on the screen), otherwise the dictionary is empty.
 * `facedata_df`: a dataframe with information about faces described above.
 
-Users are then able to create a cropped version of their original video to contain only frames of a specific individual. Openwillis has a helper function to do this called `create_cropped_video` which works in the following manner:
-
-```
-video_path = ‘example.mp4’
-import openwillis as ow
-bb_dict, facedata_df = ow.preprocess_video_for_faces(video_path)
-
-bounding_box_list_1=bb_dict[0]#gets bounding box info for first face
-bounding_box_list_2=bb_dict[1]#gets bounding box info for second face
-
-# crop video based on the bounding box info and save
-save_path_face_1 = ‘example_face_video_1.mp4’
-ow.create_cropped_video(
-    video_path,
-    bounding_box_list_1,
-    save_path_face_1
-)
-
-save_path_face_2 = ‘example_face_video_2.mp4’
-ow.create_cropped_video(
-    video_path,
-    bounding_box_list_2,
-    save_path_face_2
-)
-```
-
+Once a researcher is in possession of this information they can then create a cropped and trimmed version of their original video to contain only frames of a specific individual. Openwillis has a helper function to do this called `create_cropped_video`.  See the section below on how to use both functions together.
 
 ---
 
@@ -304,14 +280,71 @@ ow.create_cropped_video(
   </tr>
 </table>
 
+What the data frame looks like: 
 
-<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-208b217f-7fff-6d1f-56eb-231d131b2959"><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">What the data frame looks like:&nbsp;</span></p><br /><div dir="ltr" style="margin-left:0pt;" align="center">
-face | face_embedding | bb_x | bb_y | bb_w | bb_h | confidence | frame_idx | cluster
--- | -- | -- | -- | -- | -- | -- | -- | --
-[] | [.1,.2,..., .7] | 200 | 300 | 300 | 500 | 1 | 0 | 0
-[] | [.81,.52,..., .17] | 400 | 600 | 250 | 425 | .98 | 12000 | 1
 
-</div></b>
+<table>
+  <tr>
+   <td>face
+   </td>
+   <td>face_embedding
+   </td>
+   <td>bb_x
+   </td>
+   <td>bb_y
+   </td>
+   <td>bb_w
+   </td>
+   <td>bb_h
+   </td>
+   <td>confidence
+   </td>
+   <td>frame_idx
+   </td>
+   <td>cluster
+   </td>
+  </tr>
+  <tr>
+   <td>[]
+   </td>
+   <td>[.1,.2,..., .7]
+   </td>
+   <td>200
+   </td>
+   <td>300
+   </td>
+   <td>300
+   </td>
+   <td>500
+   </td>
+   <td>1
+   </td>
+   <td>0
+   </td>
+   <td>0
+   </td>
+  </tr>
+  <tr>
+   <td>[]
+   </td>
+   <td>[.81,.52,..., .17]
+   </td>
+   <td>400
+   </td>
+   <td>600
+   </td>
+   <td>250
+   </td>
+   <td>425
+   </td>
+   <td>.98
+   </td>
+   <td>12000
+   </td>
+   <td>1
+   </td>
+  </tr>
+</table>
 
 
 ---
@@ -319,6 +352,8 @@ face | face_embedding | bb_x | bb_y | bb_w | bb_h | confidence | frame_idx | clu
 
 
 ## 5 - Example use 
+
+The script below shows how to use both this function and the Create Cropped Video function to isolate a face from a video containing multiple faces.
 
 ```
 video_path = ‘example.mp4’
