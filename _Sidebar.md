@@ -6,7 +6,7 @@
 2. [Getting started](https://github.com/bklynhlth/openwillis/wiki/Getting-started)
 3. [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions)
     1. [Video Preprocessing for Faces v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Preprocessing-for-Faces-v1.0)
-    2. [Video Cropping v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Cropping-v1.0)
+    2. [Create Cropped Video v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Cropping-v1.0)
     3. [Facial Expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
     4. [Emotional Expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Emotional-expressivity-v2.0)
     5. [Eye Blink Rate v1.0](https://github.com/bklynhlth/openwillis/wiki/Eye-blink-rate-v1.0)
