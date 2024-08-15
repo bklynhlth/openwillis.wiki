@@ -28,6 +28,8 @@
 
 
 ```
+import openwillis as ow
+
 create_cropped_video(video_path = '', detections = [{}, {}], output_path = '', crop = False, trim = True, debug = False, default_size_for_cropped = (512, 512))
 ```
 
