@@ -16,7 +16,7 @@
     9. [Speaker Separation with Labels v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-Separation-with-Labels-v1.0)
     10. [Speaker Separation without Labels v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-Separation-without-Labels-v1.0)
     11. [WillisDiarize v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-v1.0)
-    12. [WillisDiarize with AWS v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-with-AWS-v1.0)
+    12. [WillisDiarize AWS v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-AWS-v1.0)
     13. [Vocal Acoustics v2.1](https://github.com/bklynhlth/openwillis/wiki/Vocal-acoustics-v2.1)
     14. [Speech Characteristics v3.1](https://github.com/bklynhlth/openwillis/wiki/Speech-characteristics-v3.1)
     15. [GPS Analysis v1.0](https://github.com/bklynhlth/openwillis/wiki/GPS-Analysis-v1.0)
