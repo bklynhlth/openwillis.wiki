@@ -38,7 +38,7 @@ create_cropped_video(video_path = '', detections = [{}, {}], output_path = '', c
 
 ## 2 – Methods
 
-This function takes `video_path,` a string indicating where the original video is saved, and `detections`, the list of dictionaries with bounding box information for a given face returned from the pre_preprocess_video_for_faces function. It crops the video based on the bounding box info and saves it to `output_path` as an mp4 file. 
+This function takes `video_path,` a string indicating where the original video is saved, and `detections`, the list of dictionaries with bounding box information for a given face returned from the `pre_preprocess_video_for_faces` function. It crops the video based on the bounding box info and saves it to `output_path` as an mp4 file. 
 
 Several additional parameters allow researchers to control what is saved in the cropped video. 
 
