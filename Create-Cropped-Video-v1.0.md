@@ -38,18 +38,18 @@ create_cropped_video(video_path = '', detections = [{}, {}], output_path = '', c
 
 ## 2 – Methods
 
-This function takes `video_path,` a string indicating where the original video is saved, and `detections`, a list of dictionaries with bounding box information. It crops the video based on the bounding box info and saves it to `output_path` as an mp4 file. 
+This function takes `video_path,` a string indicating where the original video is saved, and `detections`, the list of dictionaries with bounding box information for a given face returned from the pre_preprocess_video_for_faces function. It crops the video based on the bounding box info and saves it to `output_path` as an mp4 file. 
 
 Several additional parameters allow researchers to control what is saved in the cropped video. 
 
-First, there are then two options for how face cropping is handled that are set by the `crop` parameter: 
+First, there are then two options for how spatial cropping is handled that are set by the `crop` parameter: 
 
 
 
 * The default option is `crop` = False. This will darken the frame outside of the face, turning all pixels outside the bounding box to black but retaining the original frame size
-* If `crop` = True, frames are resized to the height and width defined in the `default_size_for_cropped` parameter and the face is placed in the center of the resized frame.
+* If `crop` = True, frames are cropped to the height and width defined in the `default_size_for_cropped` parameter and the face is placed in the center of the cropped frame.
 
-Second, there are two options for how temporal information is handled, this is set by the `trim` parameter:
+Second, there are two options for how temporal trimming is handled, this is set by the `trim` parameter:
 
 
 
@@ -63,6 +63,7 @@ Finally we include a `debug` parameter.
 * If `debug` = True, this parameter darkens frames using bounding box information in the `detections` parameter (i.e. turns all pixels outside the bounding box to black but does not resize the frame or reposition the face), but writes all other frames to saved video without altering them. This allows researchers to examine the cropped outputs for quality (i.e. missed faces).
 
 There is nothing returned from this function - upon completion a video with specified cropping options will be saved at output path.
+
 
 
 ## 3 – Inputs
