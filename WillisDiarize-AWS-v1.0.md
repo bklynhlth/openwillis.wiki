@@ -41,14 +41,13 @@ transcript_json_corrected, willisdiarize_status = ow.diarization_correction_aws(
 
 ## 2 - Methods 
 
-This function allows use of the speaker diarization correction model reported in [Efstathiadis et al. (2024)](https://arxiv.org/abs/2406.04927).
+This function allows use of the speaker diarization correction model presented in [Efstathiadis et al. (2024)](https://arxiv.org/abs/2406.04927).
 
-This function assumes that you have already deployed the WillisDiarize model as a SageMaker endpoint. To deploy the SageMaker endpoint, follow the instructions found at the [Getting started page](https://github.com/bklynhlth/openwillis/wiki/Getting-started).
+It assumes the user has already deployed the WillisDiarize model as a SageMaker endpoint. For instructions on how to do this, see the  [Getting Started](https://github.com/bklynhlth/openwillis/wiki/Getting-started) page.
 
+JSON outputs from the Speech Transcription WhisperX and Speech Transcription AWS functions are supported.
 
-### 2.1 - Speaker Diarization Correction 
-
-This function corrects speaker labeling across json transcription output from WhisperX or AWS transcribe. In the background it uses an LLM fine-tuned for speaker diarization (methods used to fine-tune that LLM can be found at Efstathiadis et al. 2024). The function extracts words and speaker labels from the transcription JSON, segments it into smaller transcription-prompts, passes each segment through the LLM, recombines the outputs of the LLM and recreates the JSON by changing the necessary speaker labels in the same format as the input.
+This function can also be called from within the Speech Transcription AWS function.
 
 By default the `willisdiarize_parallel` parameter is set to 1 (which indicates parallel processing is in place), but it can be set to 0 to disable that and process the segments iteratively.
 
@@ -57,9 +56,11 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 
 
 
-## 3 - Inputs 
+## 3 – Inputs
 
-### 3.1 - `transcript_json`
+
+### 3.1 – `transcript_json`
+
 
 <table>
   <tr>
@@ -76,7 +77,10 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.2 - `endpoint_name`
+
+
+### 3.2 – `endpoint_name`
+
 
 <table>
   <tr>
@@ -93,13 +97,16 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.3 - `region`
+
+
+### 3.3 – `region`
+
 
 <table>
   <tr>
    <td>Type
    </td>
-   <td>String; default is ‘us-east-1’
+   <td>String; default is ‘<code>us-east-1</code>’
    </td>
   </tr>
   <tr>
@@ -110,7 +117,10 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.4 - `access_key`
+
+
+### 3.4 – `access_key`
+
 
 <table>
   <tr>
@@ -127,7 +137,10 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.5 - `secret_key`
+
+
+### 3.5 – `secret_key`
+
 
 <table>
   <tr>
@@ -144,7 +157,10 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   </tr>
 </table>
 
-### 3.6 - `parallel_processing`
+
+
+### 3.6 – `parallel_processing`
+
 
 <table>
   <tr>
@@ -162,13 +178,15 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 </table>
 
 
+
 ---
 
 
+## 4 – Outputs
 
-## 4 - Outputs
 
-### 4.1 - `transcript_json_corrected`
+### 4.1 – `transcript_json_corrected`
+
 
 <table>
   <tr>
@@ -180,12 +198,15 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
   <tr>
    <td>Description
    </td>
-   <td>Same format json as output from speech transcription function, but with modified speaker labels
+   <td>Same format json as output from speech transcription function, but improved speaker labeling
    </td>
   </tr>
 </table>
 
-### 4.2 - `willisdiarize_status`
+
+
+### 4.2 – `willisdiarize_status`
+
 
 <table>
   <tr>
@@ -203,34 +224,13 @@ By default the `willisdiarize_parallel` parameter is set to 1 (which indicates p
 </table>
 
 
+
 ---
 
 
+## 5 – Dependencies
 
-## 5 - Dependencies
-
-Below are dependencies specific to calculation of this measure.
-
-
-<table>
-  <tr>
-   <td>Dependency
-   </td>
-   <td>License
-   </td>
-   <td>Justification
-   </td>
-  </tr>
-  <tr>
-   <td><a href="https://github.com/UKPLab/sentence-transformers">sentence_transformers</a>
-   </td>
-   <td>Apache 2.0
-   </td>
-   <td>A pre-trained BERT-based sentence transformer model to compute the similarity between the speech for speaker identification.
-   </td>
-  </tr>
-</table>
-
+There are no dependencies required for this function. 
 
 
 ---
