@@ -18,7 +18,7 @@ We’re continually adding functions; visit  the Discussions tab if you have sug
     * [Speech Transcription with AWS v1.2](https://github.com/bklynhlth/openwillis/wiki/Speech-Transcription-with-AWS-v1.2) *
 * Speaker Diarization
     * [WillisDiarize v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-v1.0) *
-    * [WillisDiarize with AWS v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-with-AWS-v1.0) *
+    * [WillisDiarize AWS v1.0](https://github.com/bklynhlth/openwillis/wiki/WillisDiarize-AWS-v1.0) *
 * Speaker Separation
     * [Speaker Separation with Labels v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-Separation-with-Labels-v1.0)
     * [Speaker Separation without Labels v1.0](https://github.com/bklynhlth/openwillis/wiki/Speaker-Separation-without-Labels-v1.0)
