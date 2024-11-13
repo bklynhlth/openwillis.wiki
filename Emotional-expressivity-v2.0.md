@@ -56,7 +56,7 @@ We also calculate a composite expressivity score, which averages the expressivit
 
 Framewise values for each variable, ranging from 0-1, are saved in `framewise`.
 
-In case a baseline input is provided, all values are baseline-corrected and normalized using the same method that is used by the Facial Expressivity** **function. The resulting normalized values range between -1 and 1, with negative values signifying expressivity for that emotion being lower than baseline and positive values signifying expressivity greater than baseline.
+In case a baseline input is provided, all values are baseline-corrected and normalized using the same method that is used by the `facial_expressivity` function. The resulting normalized values range between -1 and 1, with negative values signifying expressivity for that emotion being lower than baseline and positive values signifying expressivity greater than baseline.
 
 The framewise expressivity values are compiled for the video and saved in the <code>summary<strong> </strong></code>output, which contains the primary outcome measures of the function, namely the mean expressivity of each emotion over the course of the video.
 
