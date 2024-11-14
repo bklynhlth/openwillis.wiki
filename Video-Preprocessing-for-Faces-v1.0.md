@@ -218,7 +218,7 @@ Once a researcher is in possession of this information they can then create a cr
   <tr>
    <td>Type
    </td>
-   <td>dict
+   <td>Dictionary
    </td>
   </tr>
   <tr>
@@ -252,7 +252,7 @@ Once a researcher is in possession of this information they can then create a cr
   <tr>
    <td>Type
    </td>
-   <td>dict
+   <td>Dictionary
    </td>
   </tr>
   <tr>
