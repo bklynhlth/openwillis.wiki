@@ -262,34 +262,24 @@ This is the percentage of the entire file that contained speech from this speake
     * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), measured as the pseudo-perplexity of the turn and indicating how predictable the turn is. The exact mathematical formula used to calculate this measure is
 
         
+$$
+\text{perplexity}(\text{Turn}) = \exp\left(-\frac{1}{n}\sum_{i=0}^{n} \log P_{LM}(t_i|\text{Turn}_{\backslash i})\right)
+$$
 
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: equation: use MathJax/LaTeX if your publishing platform supports it. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+where $\text{Turn} = (t_1, \ldots, t_n)$ and $P_{LM}$ is the language model probability model used (BERT). (`semantic_perplexity_mean` and `semantic_perplexity_var`)
+        _This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)_
 
-, where 
+    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 5 words. (`semantic_perplexity_5_mean` and `semantic_perplexity_5_var`) 
+*This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)* 
 
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: equation: use MathJax/LaTeX if your publishing platform supports it. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 11 words. (`semantic_perplexity_11_mean` and `semantic_perplexity_11_var`) 
+*This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)* 
 
- is the tokenized turn and 
-
-<p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: equation: use MathJax/LaTeX if your publishing platform supports it. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
- is the language model probability model used (BERT). (`semantic_perplexity_mean` and `semantic_perplexity_var`)
-
-
-        *This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans) \
-*
-
-    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 5 words. (`semantic_perplexity_5_mean` and `semantic_perplexity_5_var`) \
-*This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)* \
-
-    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 11 words. (`semantic_perplexity_11_mean` and `semantic_perplexity_11_var`) \
-*This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)* \
-
-    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 15 words. (`semantic_perplexity_15_mean` and `semantic_perplexity_15_var`) \
+    * LLM measure of [semantic perplexity](https://www.sciencedirect.com/science/article/pii/S0165178124000398#eqn0002), but using a window of 15 words. (`semantic_perplexity_15_mean` and `semantic_perplexity_15_var`) 
 *This measure is only calculated if language is in [this list](https://github.com/google-research/bert/blob/master/multilingual.md#:~:text=stripping%20accent%20markers.-,List%20of%20Languages,because%20they%20are%20the%20top%20100%20languages%20with%20the%20largest%20Wikipedias%3A,-Afrikaans)*
 * LLM measure of response to the other speaker similarity slope, calculated as the slope of the `turn_to_turn_tangeniality` measure on the duration of the interview (`turn_to_turn_tangeniality_slope`)
 
-    Aims to answer the question: Does the response to interviewer similarity degrade over time? \
+    Aims to answer the question: Does the response to interviewer similarity degrade over time? 
 *This measure is only calculated if language is in [this list](https://www.sbert.net/docs/pretrained_models.html#:~:text=We%20used%20the%20following%2050%2B%20languages%3A%20ar%2C%20bg%2C%20ca%2C%20cs%2C%20da%2C%20de%2C%20el%2C%20en%2C%20es%2C%20et%2C%20fa%2C%20fi%2C%20fr%2C%20fr%2Dca%2C%20gl%2C%20gu%2C%20he%2C%20hi%2C%20hr%2C%20hu%2C%20hy%2C%20id%2C%20it%2C%20ja%2C%20ka%2C%20ko%2C%20ku%2C%20lt%2C%20lv%2C%20mk%2C%20mn%2C%20mr%2C%20ms%2C%20my%2C%20nb%2C%20nl%2C%20pl%2C%20pt%2C%20pt%2Dbr%2C%20ro%2C%20ru%2C%20sk%2C%20sl%2C%20sq%2C%20sr%2C%20sv%2C%20th%2C%20tr%2C%20uk%2C%20ur%2C%20vi%2C%20zh%2Dcn%2C%20zh%2Dtw.)*
 
 * Number of interruptions, i.e. negative pre-turn pauses (`num_interrupts`); the sum of interrupt flags from the `turns `summary.
