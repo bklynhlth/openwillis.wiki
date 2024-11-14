@@ -8,7 +8,7 @@
   <tr>
    <td>Release where first appeared
    </td>
-   <td>v2.2
+   <td>OpenWillis v2.2
    </td>
   </tr>
   <tr>
