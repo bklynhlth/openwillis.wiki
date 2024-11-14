@@ -36,7 +36,7 @@ To use the `signal_dict` output to save the preprocessed audio file:
 
 
 ```
-ow.to_audio(filepath = '', speaker_dict = 'signal_dict', output_dir = '', cleaned = True)
+ow.to_audio(filepath = 'audio.wav', speaker_dict = 'signal_dict', output_dir = '', cleaned = True)
 ```
 
 
