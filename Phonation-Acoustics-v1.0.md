@@ -44,9 +44,9 @@ Phonation samples are extracted from the audio file for a given speaker. The tra
 
 
 
-* Using the `transcript_json `we extract the timings of each phonation found for each speaker
-* Then we filter the identified phonations to only include phonation segments that have a duration of more than 0.7 seconds
-* For these segments we remove any silence more than 0.1 seconds in the beginning or the end of the segment
+* Using the `transcript_json`, the timings of each phonation found for each speaker are extracted
+* The identified phonations are then filtered to only include phonation segments that have a duration of more than 0.7 seconds
+* For the remaining phonation segments, any silences more than 0.1 seconds in the beginning or the end of the segment are removed
 
 The identified phonations are categorized using the types of sound they produce. Currently the types of phonations are grouped into the 'a', 'e', ‘o’ and ‘m’ sounds. The phonations produced are also volume standardized at -20dbfs average loudness to ensure downstream vocal measures are comparable and at the same scale.
 
@@ -83,15 +83,15 @@ The existing `vocal_acoustics(option = 'advanced')` function computes measures r
     * First 14 [Mel-Frequency Cepstral Coefficients (MFCCs)](https://ieeexplore.ieee.org/abstract/document/9955539), are a low dimension representation of the short-term power spectrum of a sound, based on a linear cosine transform of a log power spectrum on a nonlinear mel scale of frequency
     * [Cepstral Peak Prominence (CPP)](https://www.sciencedirect.com/science/article/pii/S1746809414000986), measure of breathiness and overall dysphonia
 * Vocal tremor related statistics are also calculated from [tremor.praat](https://www.researchgate.net/publication/353261267_tremorpraat_305) (only if sustained phonation extracted is longer than 3 seconds; Brückl et al. 2018) and they include the following:
-    * frequency contour magnitude (FCoM),
-    * (maximum) frequency tremor cyclicality (FTrC),
-    * number of frequency modulations above thresholds (FMoN),
-    * (strongest) frequency tremor frequency (FTrF),
-    * frequency tremor intensity index (FTrI) at FTrF,
-    * frequency tremor power index (FTrP) at FTrF,
-    * frequency tremor cyclicality intensity product (FTrCIP) at FTrF,
-    * frequency tremor product sum (FTrPS),
-    * frequency contour harmonicity-to-noise ratio (FCoHNR),
+    * frequency contour magnitude (FCoM)
+    * (maximum) frequency tremor cyclicality (FTrC)
+    * number of frequency modulations above thresholds (FMoN)
+    * (strongest) frequency tremor frequency (FTrF)
+    * frequency tremor intensity index (FTrI) at FTrF
+    * frequency tremor power index (FTrP) at FTrF
+    * frequency tremor cyclicality intensity product (FTrCIP) at FTrF
+    * frequency tremor product sum (FTrPS)
+    * frequency contour harmonicity-to-noise ratio (FCoHNR)
     * amplitude contour magnitude (ACoM)
     * (maximum) amplitude tremor cyclicality (ATrC)
     * number of amplitude modulations above thresholds (AMoN)
@@ -100,7 +100,7 @@ The existing `vocal_acoustics(option = 'advanced')` function computes measures r
     * amplitude tremor power index (ATrP)
     * amplitude tremor cyclicality intensity product (ATrCIP)
     * amplitude tremor product sum (ATrPS)
-    * amplitude contour harmonicity-to-noise ratio (ACoHNR).
+    * amplitude contour harmonicity-to-noise ratio (ACoHNR)
 * Glottal features are also calculated. These include:
     * Average of [Harmonic Richness Factor (HRF),](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and) ratio of the sum of the harmonics amplitude and the amplitude of the fundamental frequency
     * Variability of [Harmonic Richness Factor (HRF)](https://pubs.aip.org/asa/jasa/article-abstract/90/5/2394/807823/Vocal-quality-factors-Analysis-synthesis-and)
@@ -143,7 +143,7 @@ The existing `vocal_acoustics(option = 'advanced')` function computes measures r
   <tr>
    <td>Type
    </td>
-   <td>Dict
+   <td>Dictionary
    </td>
   </tr>
   <tr>
