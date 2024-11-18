@@ -24,7 +24,7 @@
 ---
 
 
-# 1 – Use
+## 1 – Use
 
 
 ```
@@ -46,7 +46,7 @@ ow.to_audio(filepath = '', speaker_dict = '', output_dir = '')
 ---
 
 
-# 2 – Methods
+## 2 – Methods
 
 This function splits an audio file with multiple speakers into individual files for each speaker, assuming prior speaker labeling during transcription. It is meant to work alongside the [speech transcription with AWS](https://github.com/bklynhlth/openwillis/wiki/Speech-Transcription-with-AWS-v1.2) and [speech transcription with Whisper](https://github.com/bklynhlth/openwillis/wiki/Speech-Transcription-with-Whisper-v1.2) functions in OpenWillis. 
 
@@ -58,10 +58,10 @@ This dictionary can then be fed into the `to_audio` function to save the separat
 ---
 
 
-# 3 – Inputs
+## 3 – Inputs
 
 
-## 3.1 – `filepath`
+### 3.1 – `filepath`
 
 
 <table>
@@ -81,7 +81,7 @@ This dictionary can then be fed into the `to_audio` function to save the separat
 
 
 
-## 3.2 – `transcript_json`
+### 3.2 – `transcript_json`
 
 
 <table>
@@ -101,7 +101,7 @@ This dictionary can then be fed into the `to_audio` function to save the separat
 
 
 
-## 3.3 – `volume_normalization`
+### 3.3 – `volume_normalization`
 
 
 <table>
@@ -124,10 +124,10 @@ This dictionary can then be fed into the `to_audio` function to save the separat
 ---
 
 
-# 4 – Outputs
+## 4 – Outputs
 
 
-## 4.1 – `speaker_dict`
+### 4.1 – `speaker_dict`
 
 
 <table>
@@ -150,7 +150,7 @@ This dictionary can then be fed into the `to_audio` function to save the separat
 ---
 
 
-# 5 – Dependencies
+## 5 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
