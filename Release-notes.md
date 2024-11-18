@@ -1,3 +1,40 @@
+## OpenWillis v2.3
+
+**Release date:** Monday November 18th, 2024
+
+Version 2.3 introduces new capabilities for preprocessing audio recordings for improved vocal acoustics analysis and speaker separation functionality. It also introduces a new feature to identify, extract, and analyze instances of sustained phonations within free speech for advanced acoustic analysis. 
+
+If you have feedback or questions, please bring it up in the [Discussions](https://github.com/bklynhlth/openwillis/discussions) tab. 
+
+**Contributors**
+
+
+
+* [GeorgeEfstathiadis](https://github.com/GeorgeEfstathiadis)
+* [vjbytes102](https://github.com/vjbytes102)
+* [Kcmcveigh](https://github.com/kcmcveigh)
+* [maworthington](https://github.com/maworthington)
+
+**Audio Preprocessing v1.0** 
+
+This new function implements preprocessing steps to enhance the quality and consistency of audio files for improved downstream vocal acoustics and speech characteristics analysis. It employs volume standardization, resampling, and DC offset methods to account for factors introducing variance related to devices, participant distance from microphone, faulty equipment, and background noise. 
+
+**Phonation Acoustics v1.0**
+
+This new function isolates instances of sustained phonations from an audio file containing free speech, standardizes them, and processes them for advanced vocal acoustic analysis. This function is currently in an experimental phase – we are excited to see it in action and welcome feedback on its performance. 
+
+**Speech Characteristics v3.2**
+
+This function now has added features to account for speech length for higher-order measures such as lexical diversity, coherence, and semantic perplexity. Users can now examine lexical diversity, word repeat percentage, and phrase repeat percentage using different window sizes. Semantic perplexity is now calculated on a range of smaller window sizes for more precise measurement. Coherence measures now have the option of requiring a minimum turn length. 
+
+**Speaker Separation with Labels v1.1**
+
+In this version, we have added the option to normalize the volume of audio files after speaker separation. We also adjusted speaker separation to occur at the turn level as opposed to the word level, resulting in a more natural sounding output audio file. 
+
+**Speaker Separation without Labels v1.1**
+
+The function now has the option to normalize the volume of audio files after speaker separation. We also adjusted speaker separation to occur at the turn level as opposed to the word level, resulting in a more natural sounding output audio file. 
+
 ### OpenWillis v2.2
 
 **Release date:** Wednesday August 14th, 2024
