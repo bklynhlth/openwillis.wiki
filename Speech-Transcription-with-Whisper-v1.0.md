@@ -50,7 +50,7 @@ Conversion notes:
 ---
 
 
-## 1 – Use
+## 1 – Syntax
 
 
 ```
