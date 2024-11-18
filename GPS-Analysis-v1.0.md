@@ -28,6 +28,8 @@
 
 
 ```
+import openwillis as ow
+
 hourly, daily, summary = ow.gps_analysis(data_path = '', timezone = 'US/Eastern')
 ```
 
