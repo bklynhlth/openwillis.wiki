@@ -24,7 +24,7 @@
 ---
 
 
-# 1 – Use
+## 1 – Use
 
 
 ```
@@ -46,19 +46,19 @@ ow.to_audio(filepath = '', speaker_dict = '', output_dir = '')
 ---
 
 
-# 2 – Methods
+## 2 – Methods
 
 This function splits an audio file with multiple speakers into individual files for each speaker, without requiring prior speaker labeling or identification. It is meant to work alongside the [Speech Transcription with Vosk](https://github.com/bklynhlth/openwillis/wiki/Speech-Transcription-with-Vosk-v1.0) function in OpenWillis. 
 
 
-## 2.1 – Speaker separation only
+### 2.1 – Speaker separation only
 
 The function uses the [pyannote](https://github.com/pyannote/pyannote-audio) speech diarization model to determine timepoints for when each speaker starts and finishes speaking. It relies on the JSON from the Speech Transcription with Vosk function to get timepoints for each word spoken, which it uses as guides when separating audio signals for each speaker. The output of this function is a dictionary called `speaker_dict` with labels `speaker0`, `speaker1`, etc. The parameter `volume_normalization` can be set to the user’s desired level of dBFS average loudness for volume standardization. 
 
 The user will also need a Hugging Face token to access the underlying models. To acquire a token, they will need to create an account on Hugging Face, accept user conditions for the [segmentation](https://huggingface.co/pyannote/segmentation) and [diarization](https://huggingface.co/pyannote/speaker-diarization) models, and go to account settings to access their token.
 
 
-## 2.2 – Speaker separation + Speaker identification
+### 2.2 – Speaker separation + Speaker identification
 
 If the source audio is a recording of a structured clinical interview, the user may specify the scale being administered using the `context` parameter and the function will automatically identify which of the speakers is the clinician and which of the speakers is the participant.
 
@@ -80,7 +80,7 @@ This function currently supports the following clinical scales (structured inter
 Speaker identification is done by comparing the transcribed text with expected rater prompts from the clinical scale. This comparison is done using a pre-trained multilingual [sentence transformer](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) model, which works by mapping different sentences to the pre-trained embedding space, based on their underlying meaning. The embeddings are compared using cosine similarity. The closer the embeddings are in similarity, the more similar they are in meaning. The speaker whose audio more closely matches the expected rater prompts is labeled as the `clinician`, while the other speaker is labeled as the `participant`. This method should work regardless of the language spoken in the interview. 
 
 
-## 2.3 – Saving the audio files 
+### 2.3 – Saving the audio files 
 
 After obtaining the dictionary, the user can use the `to_audio` function to now save the separated audio as individual WAV files. Each WAV file (for both speakers) is saved in the specified output directory with a unique name in the format of `filename_speakerlabel.wav`, where `filename` refers to the original file name, and `speakerlabel` represents the label of the speaker.
 
@@ -88,10 +88,10 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 ---
 
 
-# 3 – Inputs
+## 3 – Inputs
 
 
-## 3.1 – `filepath`
+### 3.1 – `filepath`
 
 
 <table>
@@ -111,7 +111,7 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 
 
 
-## 3.2 – `transcript_json`
+### 3.2 – `transcript_json`
 
 
 <table>
@@ -131,7 +131,7 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 
 
 
-## 3.3 – `hf_token`
+### 3.3 – `hf_token`
 
 
 <table>
@@ -151,7 +151,7 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 
 
 
-## 3.4 – `context`
+### 3.4 – `context`
 
 
 <table>
@@ -171,7 +171,7 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 
 
 
-## 3.5 – `volume_normalization`
+### 3.5 – `volume_normalization`
 
 
 <table>
@@ -194,10 +194,10 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 ---
 
 
-# 4 – Outputs
+## 4 – Outputs
 
 
-## 4.1 – `speaker_dict`
+### 4.1 – `speaker_dict`
 
 
 <table>
@@ -220,7 +220,7 @@ After obtaining the dictionary, the user can use the `to_audio` function to now 
 ---
 
 
-# 5 – Dependencies
+## 5 – Dependencies
 
 Below are dependencies specific to calculation of this measure.
 
