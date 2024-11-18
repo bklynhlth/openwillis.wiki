@@ -17,7 +17,7 @@ Then, install `ffmpeg`, `portaudio`, `pysoundfile` and `forest`.
 ```
 conda install -c conda-forge ffmpeg
 conda install portaudio
-conda install pysoundfile -c conda-forge
+conda install -c conda-forge pysoundfile
 conda install git pip
 pip install git+https://github.com/onnela-lab/forest@5b9ba664cc09ac49f58e42cce3b271aa03a41967
 ```
@@ -42,7 +42,15 @@ pip install openwillis
 ```
 
 
-Note: Install the following packages if you encounter an ImportError with `libGL` and `libasound`.
+If you plan to use the speech characteristics function on English transcripts, it is also necessary to download Spacy’s English pipeline for lemmatization.
+
+
+```
+python -m spacy download en_core_web_sm
+```
+
+
+Note: Install the following packages if you encounter an ImportError with `libGL` and `libasound.`
 
 
 ```
@@ -58,38 +66,29 @@ If you run into any problems, check the [Issues](https://github.com/bklynhlth/op
 Once you’ve successfully installed OpenWillis, you can use it from your python environment.
 
 
-### 2.1 - Setting up SageMaker endpoint for WillisDiarize AWS
+### 2.1 – Setting up SageMaker endpoint for WillisDiarize AWS
 
 If you are using WillisDiarize AWS, you will need to set up a SageMaker endpoint.
 
 To do this, follow these instructions:
 
 
-1. Create a SageMaker instance/notebook.
-2. Inside the notebook, ensure you have the latest versions of the SageMaker and boto3 libraries installed. 
-```
-[Python]
 
-%pip install -U sagemaker boto3
-```
+1. Create a SageMaker instance/notebook.
+2. Inside the notebook, ensure you have the latest versions of the SageMaker and boto3 libraries installed. \
 
 3. Get your HuggingFace access token following this [tutorial](https://huggingface.co/docs/hub/en/security-tokens)
 4. Request access for desired model at [https://huggingface.co/bklynhlth](https://huggingface.co/bklynhlth). Options are:
     1. bklynhlth/WillisDiarize-v1
     2. bklynhlth/WillisDiarize-v1-quantized
-5. Deploy the model as an endpoint on AWS SageMaker using the 'Deploy on Amazon SageMaker' code available on the model’s page  (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token. It is recommended you change the instance type to 'ml.g5.xlarge'.
-6. To check if the model was deployed, go to Amazon Sagemaker > Inference > Endpoints. If the model was successfully deployed, you should see the endpoint you just created with status 'Running'.
+5. Deploy the model as an endpoint on AWS SageMaker using the 'Deploy on Amazon SageMaker' code available on the model’s page  (e.g. [here](https://huggingface.co/bklynhlth/WillisDiarize-v1-quantized?sagemaker_deploy=true) for quantized model). Make sure to replace the 'HUGGING_FACE_HUB_TOKEN’ with your own access token. It is recommended you change the instance type to ‘ml.g5.xlarge’.
+6. To check if the model was deployed, go to Amazon Sagemaker > Inference > Endpoints. If the model was successfully deployed, you should see the endpoint you just created with status, ‘Running’.
 7. You can now use the endpoint’s name as the required input to the `WillisDiarize AWS` function.
-8. Once you are done using the model, we recommend you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model, run:
+8. Once you are done using the model, we recommend you delete the endpoint to avoid extra costs incurred. In the same notebook you used to deploy the model, run: \
 
-```
-[Python]
 
-predictor.delete_model()
-predictor.delete_endpoint()
-```
-
-Alternatively you can delete it from the AWS dashboard in the _Endpoints_ page.
+     \
+Alternatively you can delete it from the AWS dashboard in the *Endpoints *page.
 
 
 
