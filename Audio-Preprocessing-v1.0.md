@@ -28,6 +28,8 @@
 
 
 ```
+import openwillis as ow
+
 signal_dict = audio_preprocess(audio_in = 'audio.wav')
 ```
 
