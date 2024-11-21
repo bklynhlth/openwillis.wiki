@@ -1,6 +1,6 @@
 ## OpenWillis v2.3
 
-**Release date:** Wednesday November 20th, 2024
+**Release date:** Thursday November 21st, 2024
 
 Version 2.3 introduces new capabilities for preprocessing audio recordings for improved vocal acoustics analysis and speaker separation functionality. It also introduces a new feature to identify, extract, and analyze instances of sustained phonations within free speech for advanced acoustic analysis. 
 
