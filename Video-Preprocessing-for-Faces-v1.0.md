@@ -31,7 +31,7 @@
 ```
 import openwillis as ow
 
-bb_dict, facedata_df = preprocess_video_for_faces(video_path = ‘’, n_people = 2, capture_n_frames_per_second = 3, model_name = ’Facenet’, detector_backend = ’mtcnn’, face_threshold = .95, n_frames = np.inf)
+bb_dict, facedata_df = ow.preprocess_face_video(video_path = ‘’, n_people = 2, capture_n_frames_per_second = 3, model_name = ’Facenet’, detector_backend = ’mtcnn’, face_threshold = .95, n_frames = np.inf)
 ```
 
 
@@ -358,7 +358,7 @@ The script below shows how to use both this function and the Create Cropped Vide
 ```
 video_path = ‘example.mp4’
 import openwillis as ow
-bb_dict, facedata_df = ow.preprocess_video_for_faces(video_path)
+bb_dict, facedata_df = ow.preprocess_face_video(video_path)
 
 bounding_box_list_1 = bb_dict[0] # gets bounding box info for first face
 bounding_box_list_2 = bb_dict[1] # gets bounding box info for second face
