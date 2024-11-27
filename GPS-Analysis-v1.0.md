@@ -30,7 +30,7 @@
 ```
 import openwillis as ow
 
-hourly, daily, summary = ow.gps_analysis(data_path = '', timezone = 'US/Eastern')
+hourly, daily, summary = ow.gps_analysis(filepath = '', timezone = 'US/Eastern')
 ```
 
 
