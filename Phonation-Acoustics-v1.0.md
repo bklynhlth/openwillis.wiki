@@ -30,7 +30,7 @@
 ```
 import openwillis as ow
 
-phonations_df, summ_df = phonation_acoustics(audio_path = '', transcript_json = '', speaker_label = '')
+phonations_df, summ_df = ow.phonation_acoustics(audio_path = '', transcript_json = '', speaker_label = '')
 ```
 
 
