@@ -4,7 +4,7 @@
 
 1. [Release notes](https://github.com/bklynhlth/openwillis/wiki/Release-notes)
 2. [Getting started](https://github.com/bklynhlth/openwillis/wiki/Getting-started)
-3. [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions)
+3. [List of functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions-v2)
     1. [Video Preprocessing for Faces v1.0](https://github.com/bklynhlth/openwillis/wiki/Video-Preprocessing-for-Faces-v1.0) 
     2. [Video Cropping v1.0](https://github.com/bklynhlth/openwillis/wiki/Create-cropped-video-v1.0) 
     3. [Facial Expressivity v2.0](https://github.com/bklynhlth/openwillis/wiki/Facial-expressivity-v2.0)
